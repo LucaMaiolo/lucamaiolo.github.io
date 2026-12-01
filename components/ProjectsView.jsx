@@ -1,6 +1,5 @@
 import Panel from './Panel';
 import Stats from './Stats';
-import Hologram from './Hologram';
 import { PROJECTS } from '@/data/site';
 
 // Projects: the DJ deck. Pick a USB from the crate (or click one on the table) to load it.
@@ -38,7 +37,6 @@ export default function ProjectsView() {
         ]} />
       </Panel>
 
-      <Hologram />
     </div>
   );
 }
