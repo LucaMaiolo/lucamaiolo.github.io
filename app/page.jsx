@@ -5,6 +5,7 @@ import SoonView from '@/components/SoonView';
 import BottomBar from '@/components/BottomBar';
 import BootScreen from '@/components/BootScreen';
 import Overlays from '@/components/Overlays';
+import Hologram from '@/components/Hologram';
 import LmosRuntime from '@/components/LmosRuntime';
 import { PROJECTS } from '@/data/site';
 
@@ -35,6 +36,8 @@ export default function Page() {
         <BottomBar />
         <div className="toast u" id="toast" hidden />
       </div>
+      {/* the hologram animates every frame while it unfolds, so it floats above the bent glass instead of inside it */}
+      <Hologram />
       {/* the crosshair moves on every mouse move, so it lives outside the bent glass too */}
       <div id="xh" hidden aria-hidden="true">
         <svg><path className="v" /><path className="h" /></svg>

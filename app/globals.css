@@ -77,12 +77,16 @@ dl.stats dd{margin:0}
 .crate button .st{color:var(--dim)}
 .crate button[aria-pressed="true"] .st{color:var(--red)}
 .crate button:focus-visible{outline:1px solid var(--red)}
-.pvhint{position:fixed;z-index:2;left:50%;bottom:64px;transform:translateX(-50%);color:var(--dim);transition:opacity .3s;white-space:nowrap}
+.pvhint{position:fixed;z-index:2;left:50%;bottom:64px;transform:translateX(-50%);color:var(--dim);white-space:nowrap}
 
 /* hologram */
 .holo{position:fixed;z-index:3;left:0;top:0;width:min(560px, calc(100vw - 32px));transform-origin:0 0;pointer-events:none;opacity:0;
   color:var(--ghost);padding:22px 24px;box-sizing:border-box;background:rgba(6,6,6,.88);border:1px solid var(--line);border-top:2px solid var(--red)}
 .holo.on{pointer-events:auto}
+.holo{will-change:transform,opacity}
+/* while the hologram is out, the deck HUD steps back in one go (a per-frame fade would make the browser redo the glass bend every frame) */
+#projects.holo-out .crate,#projects.holo-out .deckstat{opacity:.15}
+#projects.holo-out .pvtitle,#projects.holo-out .pvhint{opacity:0}
 .holo .meta{display:flex;justify-content:space-between;gap:10px;color:var(--dim)}
 .holo h2{margin:8px 0 12px;font-family:var(--dot);font-weight:900;font-size:clamp(24px, 3.4vw, 38px);line-height:1;overflow-wrap:anywhere}
 .holo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px;font-stretch:100%;text-transform:none;letter-spacing:0}
@@ -163,7 +167,7 @@ dl.stats dd{margin:0}
 @keyframes labon{from{opacity:0}to{opacity:1}}
 @keyframes laboff{from{opacity:1}to{opacity:0}}
 /* projects HUD around the deck */
-.pvtitle{position:fixed;z-index:2;top:24px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;transition:opacity .3s}
+.pvtitle{position:fixed;z-index:2;top:24px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
 .pvtitle .name{font-size:52px;margin:2px 0 4px}
 .pvtitle small{display:block;color:var(--dim);font-size:inherit}
 .deckstat{position:fixed;z-index:2;top:28px;right:max(var(--edge), env(safe-area-inset-right, 0px));width:250px;box-sizing:border-box;background:rgba(6,6,6,.74)}
