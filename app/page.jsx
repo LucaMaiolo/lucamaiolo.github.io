@@ -14,8 +14,10 @@ export default function Page() {
   return (
     <>
       <CrtFilter />
+      {/* the 3D canvas sits under the bent glass, not inside it: it bends itself on the GPU,
+          so the SVG bend only has to redo the (mostly still) text layer */}
+      <canvas id="scene" aria-hidden="true" />
       <div id="screen">
-        <canvas id="scene" aria-hidden="true" />
         <div id="scroller" tabIndex={-1}>
           <HomeView />
           <div className="locks" id="locks" aria-hidden="true">
@@ -32,10 +34,11 @@ export default function Page() {
         </div>
         <BottomBar />
         <div className="toast u" id="toast" hidden />
-        <div id="xh" hidden aria-hidden="true">
-          <svg><path className="v" /><path className="h" /></svg>
-          <i className="p" />
-        </div>
+      </div>
+      {/* the crosshair moves on every mouse move, so it lives outside the bent glass too */}
+      <div id="xh" hidden aria-hidden="true">
+        <svg><path className="v" /><path className="h" /></svg>
+        <i className="p" />
       </div>
       <BootScreen />
       <Overlays />
