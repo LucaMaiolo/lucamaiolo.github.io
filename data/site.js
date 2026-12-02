@@ -61,6 +61,14 @@ export const ABOUT = {
     { t: 'Kotlin', d: 'A marketplace for John Abbott students.', see: { t: 'JACpot', h: '#jacpot' } },
     { t: 'three.js', d: 'The USB sticks and the CDJ on this site.', see: { t: 'Projects', h: '#projects' } },
   ],
+  // the playlist window: what I've been playing on repeat lately
+  ripping: [
+    { t: 'The Ceiling', a: 'Westend, Oliva Sebastianelli' },
+    { t: 'Just A Little Bit More', a: 'Mau P' },
+    { t: 'SIGNAL', a: 'ISOKNOCK (ISOxo, Knock2), London Mars' },
+    { t: 'DON\u2019T BELIEVE IT (GRiZ Remix)', a: 'John Summit, GRiZ' },
+    { t: 'NO BROKE BOYS', a: 'Crankdat, ALLEYCVT' },
+  ],
   offHours: [
     { t: 'Swim instructor and coach', d: 'I teach lessons to kids aged 1 to 16 and coach a competitive group aged 9 to 12.' },
     { t: 'JACMUN', d: 'John Abbott\u2019s Model UN club.' },

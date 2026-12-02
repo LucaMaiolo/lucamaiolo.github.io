@@ -63,6 +63,17 @@ export default function AboutView() {
           </div>
         </Panel>
 
+        <Panel className="ripping" title="Songs I’ve been ripping">
+          <ol className="playlist">
+            {ABOUT.ripping.map((s, i) => (
+              <li key={s.t}>
+                <span className="no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span className="tr"><b>{s.t}</b><span>{s.a}</span></span>
+              </li>
+            ))}
+          </ol>
+        </Panel>
+
         <Panel className="contact" title="Get in touch">
           <label className="fld">
             <span>Email</span>

@@ -334,6 +334,16 @@ dl.stats dd{margin:0}
 .devlist .see{flex:none;color:var(--color-win-link);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .devlist .see span{color:inherit}
 .devlist .see.hov,.devlist .see:focus-visible{background:var(--color-win-title);color:var(--color-win-title-ink);text-decoration:none}
+/* playlist: a dark media-player list, the same graphite as the home scan log */
+.aboutv .ripping{grid-column:2/4;grid-row:3;justify-self:end;align-self:start;width:min(420px, 100%);box-sizing:border-box;translate:-8px 20px;z-index:2}
+.ripping .win-body{padding:6px 0;background:var(--color-graphite);color:var(--color-graphite-ink)}
+.playlist{list-style:none;margin:0;padding:0;font-family:var(--font-outlier);font-size:20px;line-height:1.1}
+.playlist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:7px 14px}
+.playlist li:first-child{background:var(--color-accent);color:var(--color-accent-ink)}
+.playlist .no{color:var(--color-graphite-muted)}
+.playlist li:first-child .no,.playlist li:first-child .tr span{color:inherit}
+.playlist .tr b{display:block;font-weight:400}
+.playlist .tr span{display:block;color:var(--color-graphite-muted);font-size:18px}
 /* contact dialog */
 .contact .win-body{background:var(--color-win-face);box-shadow:none;padding:12px 8px 8px}
 .fld{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin-bottom:14px}
@@ -343,11 +353,12 @@ dl.stats dd{margin:0}
 @media (max-width: 1100px) and (min-width: 861px){
   .aboutv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .aboutv .contact{grid-column:1;grid-row:3;justify-self:start;align-self:start;translate:24px 16px}
+  .aboutv .ripping{grid-column:2;grid-row:4;translate:0 64px}
 }
 @media (max-width: 860px){
   .aboutv{display:flex;flex-direction:column;gap:16px;padding-block:24px 150px}
   .aboutv .win{translate:none}
-  .aboutv .contact{width:auto;align-self:stretch}
+  .aboutv .contact,.aboutv .ripping{width:auto;align-self:stretch}
   .aboutv > .name{font-size:56px}
   .readme .txt{font-size:20px}
   .pane{min-height:0;padding:14px}
