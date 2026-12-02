@@ -63,7 +63,7 @@ export const ABOUT = {
   ],
   // the playlist window: what I've been playing on repeat lately
   ripping: [
-    { t: 'The Ceiling', a: 'Westend, Oliva Sebastianelli' },
+    { t: 'The Ceiling', a: 'Westend, Olivia Sebastianelli' },
     { t: 'Just A Little Bit More', a: 'Mau P' },
     { t: 'SIGNAL', a: 'ISOKNOCK (ISOxo, Knock2), London Mars' },
     { t: 'DON\u2019T BELIEVE IT (GRiZ Remix)', a: 'John Summit, GRiZ' },
