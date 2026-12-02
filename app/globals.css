@@ -1,20 +1,80 @@
-/* Layout: a game-style HUD. Home is a scroll story around one dithered USB stick; Projects is the deck, where a loaded stick's details live on the screen and lift out as a hologram on scroll. */
+/* Hallmark · redesign: full · theme: Cobalt (by request) · genre: modern-minimal · hero: Stage · nav: bottom command bar · footer: none, the bar is the chrome · signature: the one USB stick with Luca's name, filling the first screen · field: none, the 3D scene is the ground
+ * pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, Cobalt is a developer-tool paper; kept the deck, the sticks and the CRT bend so it stays LM/OS, and skipped the ASCII field because the site has no traffic to draw
+ * surface: absolute (white, by request) · built: Hallmark · redesign: full · edited: white room, Windows 98 taskbar and draggable windows by request · v2.0.0 */
+/* Hallmark · waive 77 · three chapters and the deck, a scroll story around one 3D object · the page is a scroll story around the USB stick, not a landing strip */
+/* Hallmark · waive 59 · the gap between chapters is scroll distance for the stick to split · the scroll story drives the 3D sticks, so the chapters are paced by the camera */
+/* Hallmark · dismissed F4 · .crate button[aria-pressed] is the loaded stick, a selected row, not a second button recipe */
+/* Hallmark · dismissed kept · "12:54" was the live Montreal clock, which reads a new time on every render */
+/* Hallmark · waive 7b · --color-paper is #fff, the white room the 3D stands in · the owner asked for a white background */
+/* Hallmark · the panels are drawn as Windows 98 windows at the owner's request (floor 11, 47a, overridden by the owner): LM/OS is a retro operating system, and the windows are real, draggable and closable */
+/* Hallmark · dismissed 25 · .offhours p is a two-line note in a 320px side panel, not running prose */
+
+/* Layout: a CRT operating system. Home is a scroll story around one USB stick; Projects is the deck, where a loaded stick's details live on the screen and lift out as a card on scroll. */
 :root{
-  --void:#060606;      /* the room */
-  --ghost:#f1f1ee;     /* primary text and dots */
-  --dim:#8b8b86;       /* secondary text */
-  --line:rgba(241,241,238,.2);
-  --red:#e2412f;       /* the one hot colour */
-  /* type: Doto is a dot-matrix face, like the deck's own display and the dithered sticks; Archivo, narrowed, reads like the print on the hardware */
-  --dot:"Doto", "Courier New", monospace;
-  --text:"Archivo", "Arial Narrow", system-ui, sans-serif;
+  --color-paper:#fff;                      /* the room, behind the 3D: white, by request */
+  --color-paper-2:oklch(96.2% 0.008 252);
+  --color-paper-3:oklch(93% 0.011 252);
+  --color-ink:oklch(21% 0.028 262);
+  --color-ink-2:oklch(36% 0.022 260);
+  --color-muted:oklch(50% 0.018 258);
+  --color-rule:oklch(90% 0.009 252);
+  --color-rule-2:oklch(83% 0.012 252);
+  --color-graphite:oklch(21% 0.024 262);
+  --color-graphite-2:oklch(26.5% 0.026 262);
+  --color-graphite-ink:oklch(93% 0.010 250);
+  --color-graphite-muted:oklch(69% 0.022 256);
+  --color-accent:oklch(52% 0.19 258);     /* the one cobalt signal */
+  --color-accent-2:oklch(76% 0.13 254);   /* cobalt on graphite */
+  --color-accent-wash:oklch(95% 0.028 256);
+  --color-accent-ink:oklch(98.6% 0.005 250);
+  --color-accent-edge:oklch(39% 0.16 260);
+  --color-focus:oklch(52% 0.19 258);
+  --color-key-face:oklch(99.4% 0.003 250);
+  --color-key-edge:oklch(80% 0.016 254);
+  --color-panel:oklch(100% 0 0 / .92);     /* panels float over the 3D, so they keep a sliver of it */
+  /* Windows 98 taskbar: the grey face and its four bevel tones */
+  --color-win-face:#c0c0c0;
+  --color-win-face-light:#dfdfdf;
+  --color-win-light:#fff;
+  --color-win-shadow:#808080;
+  --color-win-dark:#0a0a0a;
+  --color-win-text:#0a0a0a;
+  --color-win-link:#000080;
+  --color-win-title:#000080;
+  --color-win-title-2:#0b5fb3; /* a shade under Windows' own #1084d0 so the white title clears 4.5:1 */
+  --color-win-title-ink:#fff;
+  --win-raised:inset -1px -1px 0 var(--color-win-dark), inset 1px 1px 0 var(--color-win-light), inset -2px -2px 0 var(--color-win-shadow), inset 2px 2px 0 var(--color-win-face-light);
+  --win-sunken:inset -1px -1px 0 var(--color-win-light), inset 1px 1px 0 var(--color-win-dark), inset -2px -2px 0 var(--color-win-face-light), inset 2px 2px 0 var(--color-win-shadow);
+  --win-tray:inset -1px -1px 0 var(--color-win-light), inset 1px 1px 0 var(--color-win-shadow);
+  --color-scan:oklch(21% 0.028 262 / .05);
+  --color-vignette:oklch(21% 0.028 262 / .14);
+  --color-roll:oklch(21% 0.028 262 / .025);
+  --color-mask:oklch(21% 0.028 262);       /* mask alpha only, never painted */
+  --font-display:"Pixelify Sans", Tahoma, sans-serif;   /* a pixel sans, in the spirit of Windows 98's MS Sans Serif */
+  --font-body:"Pixelify Sans", Tahoma, sans-serif;
+  --font-outlier:"VT323", "Courier New", monospace;      /* the DOS prompt face, for machine output */
+  --radius-card:8px;
+  --radius-input:6px;
+  --cut:8px;
+  --cut-l:16px;
+  --rule-hair:1px;
+  --tracking-display:0;
+  --shadow-card:0 1px 2px oklch(21% 0.028 262 / 0.06);
+  --shadow-key:0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(21% 0.028 262 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.9);
+  --shadow-key-accent:0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(30% 0.12 260 / 0.45), inset 0 1px 0 oklch(100% 0 0 / 0.22);
+  --shadow-key-press:inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
+  --dur-micro:120ms;
+  --ease-out:cubic-bezier(.2,.7,.3,1);
   --edge:40px;          /* keeps text inside the curved glass */
-  color-scheme:dark;
+  --side:max(var(--edge), calc((100% - 1520px) / 2)); /* gutters grow past 1520, the HUD does not */
+  color-scheme:light;
 }
 @media (max-width: 860px){ :root{ --edge:16px } }
 html{scroll-behavior:auto}
+html,body{overflow:clip}
 [hidden]{display:none!important}
-body{margin:0;background:var(--void);color:var(--ghost);font-family:var(--text);font-stretch:87.5%;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums;overflow:hidden}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+::selection{background:var(--color-accent-wash);color:var(--color-ink)}
 /* everything on the "tube" lives in #screen, which is bent as one sheet; #scroller does the scrolling inside it */
 #screen{position:fixed;inset:0;z-index:1;overflow:hidden}
 #screen.curved{filter:url(#crtf)}
@@ -22,225 +82,272 @@ body{margin:0;background:var(--void);color:var(--ghost);font-family:var(--text);
 #scroller::-webkit-scrollbar{display:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
-:focus-visible{outline:1px solid var(--red);outline-offset:3px}
-.u{letter-spacing:.01em}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
 
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .view{position:relative;z-index:1}
-.gutter{padding-left:max(var(--edge), env(safe-area-inset-left, 0px));padding-right:max(var(--edge), env(safe-area-inset-right, 0px))}
+.gutter{padding-left:max(var(--side), env(safe-area-inset-left, 0px));padding-right:max(var(--side), env(safe-area-inset-right, 0px))}
 
-/* HUD panels; only .marked ones get corner brackets */
-.panel{position:relative;padding:14px}
-.panel.marked::before,.panel.marked::after,.panel>.c1,.panel>.c2{content:"";position:absolute;width:9px;height:9px;border-color:var(--ghost);border-style:solid}
-.panel.marked::before{top:0;left:0;border-width:1px 0 0 1px}
-.panel.marked::after{top:0;right:0;border-width:1px 1px 0 0}
-.panel>.c1{bottom:0;left:0;border-width:0 0 1px 1px}
-.panel>.c2{bottom:0;right:0;border-width:0 1px 1px 0}
-.name{margin:0 0 10px;font-family:var(--dot);font-weight:900;font-size:64px;line-height:.9;letter-spacing:-.02em}
-.bio{margin:0;font-size:15px;line-height:1.45;font-stretch:100%;max-width:34ch}
-dl.stats{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
-dl.stats dt{color:var(--dim)}
+/* type */
+.display{font-family:var(--font-display);font-weight:600;line-height:1.02;letter-spacing:var(--tracking-display);color:var(--color-ink);text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.name{margin:0 0 20px;font-size:clamp(64px, 7.4vw, 120px)}
+.bio{margin:0;font-size:clamp(18px, 1.5vw, 21px);line-height:1.45;max-width:28ch;text-wrap:pretty;color:var(--color-ink-2)}
+.dimtxt{margin:0 0 12px;font-family:var(--font-display);font-weight:500;font-size:14px;color:var(--color-muted)}
+
+/* panels over the 3D: hairline edges, cut on two opposite corners */
+.panel{position:relative;padding:16px}
+/* windows: Windows 98 frames by request. A raised grey frame, a navy title bar you drag them by, and a sunken white body */
+.win{padding:4px;background:var(--color-win-face);color:var(--color-win-text);box-shadow:var(--win-raised)}
+.win.dragging{z-index:40}
+.win-title{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;padding:2px 4px 2px 8px;box-sizing:border-box;
+  background:linear-gradient(90deg, var(--color-win-title), var(--color-win-title-2));color:var(--color-win-title-ink);
+  font-family:var(--font-body);font-weight:600;font-size:14px;line-height:1.2;cursor:grab;user-select:none;touch-action:none}
+.win.dragging .win-title{cursor:grabbing}
+.win-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win-btns{display:flex;gap:2px;flex:none}
+.win-btn{position:relative;display:grid;place-items:center;width:20px;height:18px;padding:0;border:0;cursor:pointer;background:var(--color-win-face);box-shadow:var(--win-raised)}
+.win-btn::after{content:"";position:absolute;inset:-12px -1px} /* a 44px-tall hit area around the 18px key */
+.win-btn:active{box-shadow:var(--win-sunken)}
+.win-btn:active i{translate:1px 1px}
+.win-btn:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-4px}
+.g-min{width:8px;height:2px;margin-top:8px;background:var(--color-win-text)}
+.g-close{position:relative;width:10px;height:10px}
+.g-close::before,.g-close::after{content:"";position:absolute;left:4px;top:-1px;width:2px;height:12px;background:var(--color-win-text);rotate:45deg}
+.g-close::after{rotate:-45deg}
+.win-body{margin-top:4px;padding:12px;background:var(--color-win-light);box-shadow:var(--win-sunken)}
+.win.min .win-body{display:none}
+.quick .win-body,.crate .win-body{padding:2px}
+.scanlog .win-body{background:var(--color-graphite);color:var(--color-graphite-ink)}
+dl.stats{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 16px}
+dl.stats dt,dl.stats dd{padding:4px 0;border-top:var(--rule-hair) solid var(--color-rule)}
+dl.stats dt:first-of-type,dl.stats dd:first-of-type{border-top:0}
+dl.stats dt{color:var(--color-muted);font-family:var(--font-display);font-weight:500;font-size:14px;padding-top:8px}
 dl.stats dd{margin:0}
 
-/* home scroll story */
-.chapter{min-height:100vh;box-sizing:border-box;display:grid;padding-block:28px 64px}
-.ch1{grid-template-columns:minmax(0,300px) 1fr minmax(0,300px);grid-template-rows:auto 1fr auto}
-.ch1 .tl{grid-column:1;grid-row:1}
-.ch1 .bl{grid-column:1;grid-row:3}
-.ch1 .br{grid-column:3;grid-row:3;align-self:end;text-align:right;color:var(--dim)}
-.scrollcue{display:inline-flex;flex-direction:column;align-items:flex-end;gap:8px}
-.scrollcue i{display:block;width:1px;height:42px;background:linear-gradient(var(--ghost),transparent);animation:drip 1.6s ease-in infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
-.ch2{min-height:140vh;grid-template-rows:auto 1fr;align-content:stretch}
-.ch2 .panel{position:sticky;top:28px;justify-self:end;width:min(300px, 100%);box-sizing:border-box}
-.ch2 .cta{grid-column:1/-1;grid-row:2;align-self:end;display:grid;justify-items:center;gap:18px;text-align:center;padding-bottom:46px}
-.ch2 .cta p{margin:0;color:var(--dim)}
-.load{display:inline-flex;align-items:center;gap:14px;background:var(--ghost);color:var(--void);border:0;padding:18px 28px;font-family:var(--dot);font-weight:900;font-size:26px;cursor:pointer}
-.load.hov{background:var(--red);color:var(--ghost)}
-.load .sq{width:10px;height:10px;background:var(--red)}
-.load.hov .sq{background:var(--ghost)}
+/* keycaps: the one primary is a solid cobalt key, everything else a key-face key */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 24px;box-sizing:border-box;cursor:pointer;
+  background:var(--color-key-face);color:var(--color-ink);border:var(--rule-hair) solid var(--color-rule-2);border-radius:var(--radius-input);
+  font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1;box-shadow:var(--shadow-key);
+  transition:transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out)}
+.btn{background:var(--color-accent);border-color:var(--color-accent-edge);color:var(--color-accent-ink);box-shadow:var(--shadow-key-accent)}
+.btn.hov{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:var(--shadow-key-press)}
+/* buttons inside windows: Windows 98 push buttons. The default one carries the extra black ring */
+.hbtn{display:inline-flex;align-items:center;min-height:44px;min-width:96px;justify-content:center;padding:0 20px;box-sizing:border-box;cursor:pointer;
+  background:var(--color-win-face);color:var(--color-win-text);border:0;border-radius:0;font-family:var(--font-body);font-size:16px;box-shadow:var(--win-raised)}
+.hbtn.primary{box-shadow:0 0 0 1px var(--color-win-dark), var(--win-raised);font-weight:600}
+.hbtn:active{box-shadow:var(--win-sunken);padding-top:2px}
+.hbtn.primary:active{box-shadow:0 0 0 1px var(--color-win-dark), var(--win-sunken)}
+.hbtn:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-5px}
+.hbtn.soon{color:var(--color-win-shadow);text-shadow:1px 1px 0 var(--color-win-light);cursor:default}
+.hbtn.soon:active{box-shadow:var(--win-raised);padding-top:0}
+
+/* home chapter 1: the stick, the name, the menu */
+.chapter{min-height:100vh;box-sizing:border-box;display:grid;padding-block:32px 72px}
+.ch1{grid-template-columns:minmax(0,560px) 1fr minmax(0,320px);grid-template-rows:auto 1fr auto}
+.ch1 .tl{grid-column:1;grid-row:1;justify-self:start;max-width:100%;box-sizing:border-box;padding:0}
+.ch1 .tl .btn{margin-top:28px}
+.ch1 .bl{grid-column:1;grid-row:3;justify-self:start;width:min(340px, 100%);box-sizing:border-box;translate:48px -24px}
+.ch1 .tr{grid-column:3;grid-row:1;justify-self:end;align-self:start;width:100%;box-sizing:border-box;padding:4px;translate:-24px 40px}
+.ch1 .br{grid-column:3;grid-row:3;align-self:end;text-align:right;color:var(--color-muted)}
+.scrollcue{display:inline-flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:var(--font-display);font-weight:500;font-size:14px}
+.scrollcue i{display:block;width:1px;height:40px;background:var(--color-accent);transform-origin:top;animation:drip 1.6s var(--ease-out) 6}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* the project menu: ruled rows, the hovered one on the cobalt wash */
+.quick ul{list-style:none;margin:0;padding:0}
+.quick a{display:grid;grid-template-columns:10px 1fr;gap:0 12px;align-items:center;padding:8px 16px;border-top:var(--rule-hair) solid var(--color-rule);font-family:var(--font-display);font-weight:500;font-size:17px;
+  transition:background-color var(--dur-micro) var(--ease-out)}
+.quick .d{width:10px;height:10px;border-radius:2px;background:var(--c)}
+.quick .st{grid-column:2;color:var(--color-muted);font-family:var(--font-body);font-weight:400;font-size:14px}
+.quick a.hov,.quick a:focus-visible{background:var(--color-win-title);color:var(--color-win-title-ink)}
+.quick a.hov .st,.quick a:focus-visible .st{color:var(--color-win-title-ink)}
+.quick a:active{transform:translateY(1px)}
+
+/* home chapter 2: the scan log, the off-hours note, the load button */
+.ch2{min-height:140vh;grid-template-columns:minmax(0,320px) 1fr minmax(0,320px);grid-template-rows:auto 1fr;align-content:stretch}
+.ch2 .offhours{grid-column:3;grid-row:1/span 2;align-self:start;position:sticky;top:32px;justify-self:end;width:100%;box-sizing:border-box;translate:-12px 104px}
+.ch2 .scanlog{grid-column:1;grid-row:1/span 2;position:sticky;top:32px;align-self:start;justify-self:start;width:100%;box-sizing:border-box;translate:20px 24px}
+.scanlog pre{margin:0;font-family:var(--font-outlier);font-size:19px;line-height:1.3;white-space:pre-wrap;min-height:9em}
+.scanlog .hot{color:var(--color-accent-2)}
+.scanlog .ok{color:var(--color-graphite-muted)}
+.offhours p{margin:0 0 8px;font-size:16px;line-height:1.5;max-width:34ch}
+.offhours p:last-child{margin-bottom:0}
+.ch2 .cta{grid-column:1/-1;grid-row:2;align-self:end;display:grid;justify-items:center;gap:20px;text-align:center;padding-bottom:48px}
+/* with the runtime on, the button waits below the screen and slides up as the middle stick flips, so nobody has to hunt for it */
+.js .ch2 .cta{position:fixed;z-index:5;left:50%;bottom:80px;padding-bottom:0;translate:-50% calc(100% + 120px);opacity:0;pointer-events:none;
+  transition:translate .45s var(--ease-out), opacity .2s linear}
+.js .ch2 .cta.up{translate:-50% 0;opacity:1;pointer-events:auto}
+.ch2 .cta p{margin:0;color:var(--color-ink-2);font-family:var(--font-display);font-weight:500;font-size:18px}
+.load{min-height:52px;padding:0 32px;font-size:18px}
 
 /* lock-on labels that follow each stick */
 .locks{position:fixed;inset:0;pointer-events:none;z-index:1}
-.lock{position:absolute;left:0;top:0;transform:translate(-50%,0);text-align:center;white-space:nowrap;opacity:0}
-.lock b{display:inline-block;background:var(--ghost);color:var(--void);padding:1px 6px;font-weight:600}
-.lock span{display:block;margin-top:4px;color:var(--dim)}
-.lock .box{position:absolute;left:50%;transform:translateX(-50%);border:1px solid var(--red);pointer-events:none}
+.lock{position:absolute;left:0;top:0;transform:translate(-50%,0);text-align:center;white-space:nowrap}
+.js .lock{opacity:0} /* the runtime fades each label in once its stick is on screen */
+.lock b{display:inline-block;background:var(--color-key-face);color:var(--color-ink);border:var(--rule-hair) solid var(--color-rule-2);padding:2px 8px;font-family:var(--font-outlier);font-size:19px;line-height:1.1;border-radius:var(--radius-input)}
+.lock span{display:block;margin-top:4px;color:var(--color-muted);font-size:14px}
+.lock .box{position:absolute;left:50%;transform:translateX(-50%);border:var(--rule-hair) solid var(--color-accent);pointer-events:none}
 
-/* projects view */
+/* projects: the deck */
 .pv{height:100vh}
-.crate{position:fixed;z-index:2;top:28px;left:max(var(--edge), env(safe-area-inset-left, 0px));width:min(270px, calc(100% - 32px));box-sizing:border-box;background:rgba(6,6,6,.74)}
-.crate p{margin:0 0 8px;color:var(--dim)}
-.crate ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.crate button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
-.crate button .d{width:8px;height:8px;background:var(--c)}
-.crate button .st{color:var(--dim)}
-.crate button[aria-pressed="true"] .st{color:var(--red)}
-.crate button:focus-visible{outline:1px solid var(--red)}
-.pvhint{position:fixed;z-index:2;left:50%;bottom:64px;transform:translateX(-50%);color:var(--dim);white-space:nowrap}
+.crate{position:fixed;z-index:2;top:32px;left:max(var(--side), env(safe-area-inset-left, 0px));width:min(300px, calc(100% - 32px));box-sizing:border-box;padding:4px;translate:20px 56px}
+.crate p{margin:0;padding:8px 12px;color:var(--color-muted);font-size:14px}
+.crate ul{list-style:none;margin:0;padding:0}
+#crateList button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:4px 16px;border-top:var(--rule-hair) solid var(--color-rule);font-family:var(--font-display);font-weight:500;
+  transition:background-color var(--dur-micro) var(--ease-out)}
+#crateList button .d{width:10px;height:10px;border-radius:2px;background:var(--c)}
+#crateList button .st{color:var(--color-muted);font-family:var(--font-body);font-size:14px}
+#crateList button.hov,#crateList button[aria-pressed="true"]{background:var(--color-win-title);color:var(--color-win-title-ink)}
+#crateList button.hov .st,#crateList button[aria-pressed="true"] .st{color:var(--color-win-title-ink)}
+#crateList button:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
+#crateList button:active{transform:translateY(1px)}
+.pvhint{position:fixed;z-index:2;left:50%;bottom:72px;transform:translateX(-50%);margin:0;color:var(--color-ink-2);font-family:var(--font-display);font-weight:500;white-space:nowrap}
+.credit{position:fixed;z-index:2;right:max(var(--side), env(safe-area-inset-right, 0px));bottom:64px;margin:0;font-size:13px;color:var(--color-muted)}
+.credit a{text-decoration:underline 1px var(--color-rule-2);text-underline-offset:3px}
+.credit a.hov,.credit a:focus-visible{color:var(--color-ink)}
+.pvtitle{position:fixed;z-index:2;top:24px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+.pvtitle .name{font-size:clamp(40px, 4.4vw, 64px);margin:0}
+.deckstat{position:fixed;z-index:2;top:32px;right:max(var(--side), env(safe-area-inset-right, 0px));width:300px;box-sizing:border-box;translate:-24px 104px}
+.deckstat dd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deckstat dd.hot{color:var(--color-accent);font-weight:500}
 
-/* hologram */
-.holo{position:fixed;z-index:3;left:0;top:0;width:min(560px, calc(100vw - 32px));transform-origin:0 0;pointer-events:none;opacity:0;
-  color:var(--ghost);padding:22px 24px;box-sizing:border-box;background:rgba(6,6,6,.88);border:1px solid var(--line);border-top:2px solid var(--red)}
+/* the project card that lifts off the deck screen: the page's one graphite panel */
+.holo{position:fixed;z-index:3;left:0;top:0;width:min(600px, calc(100% - 32px));box-sizing:border-box;transform-origin:0 0;pointer-events:none;opacity:0;will-change:transform,opacity}
 .holo.on{pointer-events:auto}
-.holo{will-change:transform,opacity}
-/* while the hologram is out, the deck HUD steps back in one go (a per-frame fade would make the browser redo the glass bend every frame) */
+/* while the card is out, the deck HUD steps back in one go (a per-frame fade would make the browser redo the glass bend every frame) */
 #projects.holo-out .crate,#projects.holo-out .deckstat{opacity:.15}
 #projects.holo-out .pvtitle,#projects.holo-out .pvhint{opacity:0}
-.holo .meta{display:flex;justify-content:space-between;gap:10px;color:var(--dim)}
-.holo h2{margin:8px 0 12px;font-family:var(--dot);font-weight:900;font-size:clamp(24px, 3.4vw, 38px);line-height:1;overflow-wrap:anywhere}
-.holo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px;font-stretch:100%;text-transform:none;letter-spacing:0}
-.holo dt{color:var(--dim);font-size:13px;font-weight:600;font-stretch:75%;padding-top:2px}
+.holo .win-title{min-height:28px;font-size:16px}
+.holo .win-body{padding:16px 20px 20px}
+.holo .meta{display:flex;justify-content:space-between;gap:12px;color:var(--color-muted);font-size:15px}
+.holo h2{margin:4px 0 16px;font-family:var(--font-display);font-weight:700;font-size:clamp(32px, 3.4vw, 44px);line-height:1;color:var(--color-win-text);overflow-wrap:anywhere;text-wrap:balance}
+.holo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;font-size:17px;line-height:1.4}
+.holo dt,.holo dd{padding:8px 0;border-top:var(--rule-hair) solid var(--color-win-face)}
+.holo dt{color:var(--color-muted);font-size:15px}
 .holo dd{margin:0}
-.ph{border:1px dashed var(--line);padding:0 5px;color:var(--dim)}
-.holo .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.hbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:1px solid rgba(241,241,238,.6);background:transparent;color:inherit;cursor:pointer}
-.hbtn.primary{background:var(--ghost);color:var(--void);border-color:var(--ghost)}
-.hbtn.hov{border-color:var(--red);background:var(--red);color:var(--ghost)}
-.hbtn{text-transform:inherit;letter-spacing:inherit}
-.hbtn.soon{border-style:dashed;border-color:var(--line);color:var(--dim);cursor:default}
+.ph{border:var(--rule-hair) dashed var(--color-win-shadow);padding:0 4px;color:var(--color-muted)}
+.holo .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 
-/* bottom command bar */
-.bar{position:fixed;left:0;right:0;bottom:0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:0 16px;background:#121211;border-top:1px solid var(--line);
-  padding-left:max(var(--edge), env(safe-area-inset-left, 0px));padding-right:max(calc(var(--edge) - 8px), env(safe-area-inset-right, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);z-index:6}
-.bar nav{display:flex;gap:4px 22px;min-width:0;overflow-x:auto;scrollbar-width:none}
-.bar nav a{display:inline-flex;align-items:center;gap:7px;padding:12px 0;white-space:nowrap}
-.bar nav a::before{content:"";width:6px;height:6px;border:1px solid var(--ghost)}
-.bar nav a[aria-current="page"]::before,.bar nav a.hov::before{background:var(--red);border-color:var(--red)}
-.bar .right{display:flex;align-items:center;gap:18px;white-space:nowrap}
-.bar .ext{color:var(--dim);padding:8px 0}
-.bar .ext.hov,.bar .ext:focus-visible{color:var(--ghost)}
-.quick p{margin:0 0 8px}
-.quick ul{list-style:none;margin:0;padding:0}
-.quick a{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.quick li:last-child a{border-bottom:0}
-.quick .d{width:8px;height:8px;background:var(--c)}
-.quick .st{grid-column:2;color:var(--dim);font-size:11px}
-.quick a.hov span:nth-child(2){color:var(--red)}
-.clock{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:7px}
-.clock::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 1.6s steps(2) infinite}
-@keyframes blink{50%{opacity:.2}}
-.ghost-btn{background:none;border:0;padding:8px 0;cursor:pointer;color:var(--dim)}
-.ghost-btn.hov{color:var(--ghost)}
-.ping{background:var(--ghost);color:var(--void);border:0;padding:0 14px;height:30px;cursor:pointer;font-weight:600}
-.ping.hov{background:var(--red);color:var(--ghost)}
-.toast{position:fixed;z-index:7;left:50%;bottom:60px;transform:translateX(-50%);background:var(--ghost);color:var(--void);padding:6px 12px}
+/* bottom command bar: the site's only chrome */
+/* bottom bar: a Windows 98 taskbar. Each channel is a taskbar button; the open one is pressed in, the clock sits in the sunken tray */
+.bar{position:fixed;left:0;right:0;bottom:0;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:0 8px;background:var(--color-win-face);
+  box-shadow:inset 0 1px 0 var(--color-win-face-light), inset 0 2px 0 var(--color-win-light);
+  padding-left:max(calc(var(--side) - 36px), env(safe-area-inset-left, 0px), 4px);padding-right:max(calc(var(--side) - 36px), env(safe-area-inset-right, 0px), 4px);padding-top:4px;padding-bottom:max(4px, env(safe-area-inset-bottom, 0px));box-sizing:border-box;z-index:6;
+  font-family:var(--font-body);font-size:15px;color:var(--color-win-text)}
+.bar nav{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.bar nav a,.bar .ping,.bar .ghost-btn{display:inline-flex;align-items:center;min-height:44px;min-width:96px;padding:0 12px;box-sizing:border-box;white-space:nowrap;cursor:pointer;
+  background:var(--color-win-face);color:var(--color-win-text);border:0;border-radius:0;font:inherit;text-decoration:none;box-shadow:var(--win-raised)}
+.bar nav a[aria-current="page"]{font-weight:500;box-shadow:var(--win-sunken);padding-top:2px;
+  background:repeating-conic-gradient(var(--color-win-light) 0 25%, var(--color-win-face-light) 0 50%) 0 0/2px 2px}
+.bar nav a:active,.bar .ping:active,.bar .ghost-btn:active{box-shadow:var(--win-sunken);padding-top:2px}
+.bar nav a:focus-visible,.bar .ping:focus-visible,.bar .ghost-btn:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-5px}
+.bar .right{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.bar .ping{min-width:0;font-weight:500}
+.bar .ghost-btn{min-width:0}
+/* the tray: sunken, holding the clock and the two outside links */
+.bar .clock{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;box-sizing:border-box;box-shadow:var(--win-tray);font-family:var(--font-body);font-size:15px;color:var(--color-win-text)}
+.bar .ext{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--color-win-link);text-decoration:underline 1px transparent;text-underline-offset:3px}
+.bar .ext.hov{text-decoration-color:currentColor}
+.bar .ext:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-3px}
+.toast{position:fixed;z-index:7;left:50%;bottom:72px;transform:translateX(-50%);background:var(--color-graphite);color:var(--color-graphite-ink);padding:8px 16px;font-family:var(--font-display);font-weight:500;border-radius:var(--radius-input)}
 
-[data-scramble].glitching{text-shadow:-2px 0 var(--red)}
+[data-scramble].glitching{text-shadow:-1px 0 var(--color-accent-2)}
 
-/* CRT glass: scanlines, vignette and a slow rolling band. The bend itself is the #crtf filter. */
+/* CRT glass: scanlines, a soft vignette and a slow rolling band. The bend itself is the #crtf filter. */
 #crt{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
-#crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg, rgba(0,0,0,.24) 0 1px, transparent 1px 3px);animation:flick 5s steps(40) infinite;will-change:opacity}
-#crt .roll{position:absolute;left:0;right:0;top:0;height:22vh;background:linear-gradient(transparent, rgba(255,255,255,.03), transparent);animation:roll 8s linear infinite;will-change:transform}
+#crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg, var(--color-scan) 0 1px, transparent 1px 3px);animation:flick 5s steps(40) infinite;will-change:opacity}
+#crt .roll{position:absolute;left:0;right:0;top:0;height:22vh;background:linear-gradient(transparent, var(--color-roll), transparent);animation:roll 8s linear infinite;will-change:transform}
 @keyframes flick{0%,100%{opacity:.85}50%{opacity:1}}
 @keyframes roll{from{transform:translateY(-25vh)}to{transform:translateY(125vh)}}
-#crt::after{content:"";position:absolute;inset:0;background:radial-gradient(125% 100% at 50% 50%, transparent 58%, rgba(0,0,0,.6) 100%)}
-#crt .glass{position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(0,0,0,.55);
-  background:radial-gradient(55% 40% at 28% 16%, rgba(255,255,255,.05), transparent 70%)}
+#crt::after{content:"";position:absolute;inset:0;background:radial-gradient(125% 100% at 50% 50%, transparent 62%, var(--color-vignette) 100%)}
 
 /* full-page crosshair */
 #xh{position:fixed;inset:0;z-index:25;pointer-events:none}
 #xh svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#xh path{fill:none;stroke:rgba(241,241,238,.24);stroke-width:1}
-#xh .p{position:absolute;left:0;top:0;will-change:transform;width:19px;height:19px;margin:-9px 0 0 -9px;box-sizing:border-box;transition:width .12s,height .12s,margin .12s;
-  background:linear-gradient(var(--red),var(--red)) center/1px 100% no-repeat, linear-gradient(var(--red),var(--red)) center/100% 1px no-repeat}
-#xh.hot .p{width:28px;height:28px;margin:-14px 0 0 -14px;border:1px solid var(--red);background:linear-gradient(var(--red),var(--red)) center/3px 3px no-repeat}
-@media (hover:hover) and (pointer:fine){ html, body, a, button, .load, .hbtn{cursor:none !important} }
+#xh path{fill:none;stroke:var(--color-rule-2);stroke-width:1}
+#xh .p{position:absolute;left:0;top:0;will-change:transform;width:20px;height:20px;translate:-50% -50%;box-sizing:border-box; /* centred on the pointer whatever its size; the runtime moves it with transform */
+  background:linear-gradient(var(--color-accent),var(--color-accent)) center/1px 100% no-repeat, linear-gradient(var(--color-accent),var(--color-accent)) center/100% 1px no-repeat}
+#xh.hot .p{width:28px;height:28px;border:var(--rule-hair) solid var(--color-accent);border-radius:var(--radius-input);background:linear-gradient(var(--color-accent),var(--color-accent)) center/4px 4px no-repeat}
+@media (hover:hover) and (pointer:fine){ html, body, a, button, .btn, .hbtn{cursor:none !important} }
 
 /* channel-switch transition */
 #tv{position:fixed;inset:0;z-index:28;pointer-events:none}
-#tv .lid{position:absolute;left:0;right:0;height:0;background:#000}
-#tv .top{top:0}
-#tv .bot{bottom:0}
-#tv .ln{position:absolute;left:50%;top:50%;height:2px;width:0;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 18px 5px rgba(255,255,255,.65);opacity:0}
-#tv .lab{position:absolute;right:max(36px, env(safe-area-inset-right, 0px));top:30px;font-family:var(--dot);font-weight:900;font-size:32px;color:var(--ghost);opacity:0;text-shadow:-3px 0 var(--red)}
+#tv .lid{position:absolute;left:0;right:0;height:50.5%;background:var(--color-graphite);transform:scaleY(0)}
+#tv .top{top:0;transform-origin:top}
+#tv .bot{bottom:0;transform-origin:bottom}
+#tv .ln{position:absolute;left:0;top:50%;height:2px;width:100%;transform:translateY(-50%) scaleX(0);background:var(--color-accent-2)}
+.js #tv .ln{opacity:0}
+#tv .lab{position:absolute;right:max(36px, env(safe-area-inset-right, 0px));top:32px;font-family:var(--font-display);font-weight:600;letter-spacing:var(--tracking-display);font-size:36px;color:var(--color-graphite-ink);opacity:0}
 #tv.out .lid{animation:shut .32s cubic-bezier(.7,0,.9,.5) forwards}
 #tv.out .ln{animation:lnout .46s linear forwards}
 #tv.out .lab{animation:labon .46s steps(4) forwards}
-#tv.in .lid{height:50.5%;animation:open .4s .12s cubic-bezier(.2,.6,.3,1) both}
+#tv.in .lid{transform:scaleY(1);animation:open .4s .12s cubic-bezier(.2,.6,.3,1) both}
 #tv.in .ln{animation:lnin .34s ease-out forwards}
 #tv.in .lab{opacity:1;animation:laboff .5s .2s steps(3) forwards}
-@keyframes shut{from{height:0}to{height:50.5%}}
-@keyframes open{from{height:50.5%}to{height:0}}
-@keyframes lnout{0%{width:100%;opacity:0}60%{width:100%;opacity:1}100%{width:0;opacity:1}}
-@keyframes lnin{0%{width:0;opacity:1}55%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+@keyframes shut{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes open{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes lnout{0%{transform:translateY(-50%) scaleX(1);opacity:0}60%{transform:translateY(-50%) scaleX(1);opacity:1}100%{transform:translateY(-50%) scaleX(0);opacity:1}}
+@keyframes lnin{0%{transform:translateY(-50%) scaleX(0);opacity:1}55%{transform:translateY(-50%) scaleX(1);opacity:1}100%{transform:translateY(-50%) scaleX(1);opacity:0}}
 @keyframes labon{from{opacity:0}to{opacity:1}}
 @keyframes laboff{from{opacity:1}to{opacity:0}}
-/* projects HUD around the deck */
-.pvtitle{position:fixed;z-index:2;top:24px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
-.pvtitle .name{font-size:52px;margin:2px 0 4px}
-.pvtitle small{display:block;color:var(--dim);font-size:inherit}
-.deckstat{position:fixed;z-index:2;top:28px;right:max(var(--edge), env(safe-area-inset-right, 0px));width:250px;box-sizing:border-box;background:rgba(6,6,6,.74)}
-.deckstat h3{margin:0 0 8px;font-weight:500;font-size:inherit;color:var(--dim)}
-.deckstat dd{font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.deckstat dd.hot{color:var(--red)}
-/* home extras */
-.ch1 .tr{grid-column:3;grid-row:1;justify-self:end;width:100%;max-width:260px;box-sizing:border-box}
-.sig{display:inline-flex;gap:2px;align-items:flex-end;height:10px;vertical-align:middle}
-.sig i{width:3px;background:var(--ghost)}
-.sig i:nth-child(1){height:30%}.sig i:nth-child(2){height:55%}.sig i:nth-child(3){height:80%}.sig i:nth-child(4){height:100%;background:var(--dim)}
-.ch2{grid-template-columns:minmax(0,300px) 1fr minmax(0,300px)}
-.ch2 .panel{grid-column:3;grid-row:1/span 2;align-self:start}
-.ch2 .scanlog{grid-column:1;grid-row:1/span 2;position:sticky;top:28px;align-self:start;justify-self:start;width:100%;max-width:300px;box-sizing:border-box}
-.scanlog pre{margin:0;font:inherit;white-space:pre-wrap;min-height:9em}
-.scanlog .hot{color:var(--red)}
-.scanlog .ok{color:var(--dim)}
-.soonv{display:grid;place-items:center}
-.soonv .panel{max-width:440px}
-.soonv .dimtxt{margin:0 0 8px;color:var(--red)}
-.soonv .bio{margin-bottom:22px;text-transform:none;letter-spacing:0}
 
-/* boot screen */
-#boot{position:fixed;inset:0;z-index:20;background:#000;color:var(--ghost);display:grid;grid-template-rows:auto 1fr auto;
-  padding-block:20px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
-#boot header{display:flex;justify-content:space-between;color:var(--dim)}
-#boot .log{align-self:center;margin:0;max-width:560px;white-space:pre-wrap;min-height:13em;font:inherit}
-#boot .log .ok{color:var(--dim)}
-#boot .log .hot{color:var(--red)}
+/* dead channels */
+.soonv{display:grid;place-items:center}
+.soonv .panel{max-width:520px}
+.soonv .win-body{padding:28px}
+.soonv .dimtxt{color:var(--color-accent)}
+.soonv .name{font-size:clamp(48px, 6vw, 80px)}
+.soonv .bio{margin-bottom:28px}
+
+/* boot screen: graphite, like the machine before the paper comes up */
+#boot{position:fixed;inset:0;z-index:20;background:var(--color-graphite);color:var(--color-graphite-ink);display:grid;grid-template-rows:auto 1fr auto;
+  padding-block:24px;padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
+#boot header{display:flex;justify-content:space-between;color:var(--color-graphite-muted);font-family:var(--font-display);font-weight:500}
+#boot .log{align-self:center;margin:0;max-width:560px;white-space:pre-wrap;min-height:13em;font-family:var(--font-outlier);font-size:22px;line-height:1.4}
+#boot .log .ok{color:var(--color-graphite-muted)}
+#boot .log .hot{color:var(--color-accent-2)}
 #boot footer{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-#boot .count{font-family:var(--dot);font-weight:900;font-size:clamp(72px, 16vw, 200px);line-height:.8;font-variant-numeric:tabular-nums}
-#boot .skip{color:var(--dim)}
-#boot .barline{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0}
+#boot .count{font-family:var(--font-display);font-weight:600;letter-spacing:var(--tracking-display);font-size:clamp(72px, 16vw, 200px);line-height:.8}
+#boot .skip{color:var(--color-graphite-muted);font-family:var(--font-display);font-weight:500}
+#boot .barline{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--color-accent-2);transform-origin:left;transform:scaleX(0)}
 #wipe{position:fixed;inset:0;z-index:21;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
 
 @media (max-width: 860px){
+  .win{translate:none}
   .ch1{display:flex;flex-direction:column;gap:16px}
-  .ch1 .tl{margin-bottom:auto}
+  .ch1 .tl .btn{margin-top:20px}
+  .ch1 .tr{max-width:none;margin-bottom:auto}
+  .ch1 .bl{width:auto}
   .ch1 .br{align-self:flex-end}
-  .name{font-size:44px}
-  .ch2 .panel{justify-self:stretch;width:auto}
-  .load{font-size:21px;padding:16px 20px}
+  .name{font-size:56px}
+  .bio{font-size:17px}
   .bar{flex-wrap:wrap}
-  .bar nav{width:100%}
-  .bar .right{gap:12px;padding-bottom:6px}
-  .reboot{display:none}
-  .holo{padding:16px}
-  .lock span{display:none}
-  .pvhint{bottom:104px}
-  .deckstat{display:none}
-  .ch1 .tl{margin-bottom:0}
-  .ch1 .tr{max-width:none;margin-bottom:auto;background:rgba(10,10,10,.82)}
-  .bar nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);padding-right:40px;scroll-snap-type:x proximity}
+  .bar nav{width:100%;-webkit-mask-image:linear-gradient(90deg,var(--color-mask) calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,var(--color-mask) calc(100% - 48px),transparent);padding-right:40px;scroll-snap-type:x proximity}
   .bar nav.end{-webkit-mask-image:none;mask-image:none}
-  .pvtitle{display:none}
-  .ch2 .scanlog{display:none}
+  .bar .right{gap:4px;padding-top:4px}
+  .bar .reboot{display:none}
+  /* phones: the card scrolls inside itself, and each label sits above its text */
+  .holo .win-body{max-height:calc(100svh - 240px);overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 16px}
+  .holo dl{grid-template-columns:minmax(0,1fr);font-size:16px}
+  .holo dt{padding:8px 0 0}
+  .holo dd{border-top:0;padding-top:2px}
+  .holo h2{font-size:30px}
+  .lock span{display:none}
+  .lock b{display:block;max-width:28vw;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+  .pvhint{bottom:112px}
+  .credit{bottom:156px;left:16px;right:16px;text-align:center}
+  .deckstat,.pvtitle,.ch2 .scanlog{display:none}
+  .ch2{grid-template-columns:minmax(0,1fr)}
+  .ch2 .offhours{grid-column:1;justify-self:stretch;position:static}
+  .offhours p{font-size:15px;max-width:none}
+  .ch2 .cta{padding-bottom:72px}
+  .js .ch2 .cta{bottom:128px;padding-bottom:0}
+  .load{font-size:17px;min-height:52px;padding:0 24px}
 }
 /* short windows: keep the stick labels and the Load button clear of each other */
 @media (max-height: 700px){
   .lock span{display:none}
-  .ch2 .cta{padding-bottom:0;gap:10px}
-  .ch2 .load{font-size:19px;padding:12px 20px}
+  .ch2 .cta{padding-bottom:0;gap:12px}
 }
-@media (prefers-reduced-motion: reduce){ .clock::before,.scrollcue i,#crt::before,#crt .roll{animation:none} }
-/* phones: the stats panel spans the width, the stick tags shrink to fit side by side, and the button clears the two-row bar */
-@media (max-width: 860px){
-  .ch2{grid-template-columns:minmax(0,1fr)}
-  .ch2 .panel{grid-column:1;justify-self:stretch;width:auto;max-width:none;background:rgba(10,10,10,.82)}
-  .lock b{display:block;max-width:28vw;overflow:hidden;text-overflow:ellipsis;font-size:10px}
-  .ch2 .cta{padding-bottom:64px}
-}
-/* home chapter 2: the off-hours note */
-.offhours p{margin:0 0 8px;font-size:14px;line-height:1.45;max-width:34ch}
-.offhours p:last-child{margin-bottom:0}
-.offhours .dimtxt{color:var(--dim);font-size:13px}
-@media (max-width: 860px){ .offhours p{font-size:13px;max-width:none} .offhours .dimtxt{display:none} }
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }

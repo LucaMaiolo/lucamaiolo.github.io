@@ -24,7 +24,7 @@ export const PROJECTS = [
     why: 'Built out of my interest in offensive security. It only logs visitors who open it on purpose, and explains how to protect yourself.',
     links: [
       { t: 'Open the repo', h: 'https://github.com/LucaMaiolo/very-very-very-safe-100-percent', primary: true },
-      { t: 'Try the live demo', h: 'https://very-very-very-safe-100-percent.vercel.app' },
+      { t: 'Try the live demo', h: 'https://heyloggy.vercel.app' },
     ],
   },
   {

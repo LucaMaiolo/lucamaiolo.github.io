@@ -23,7 +23,7 @@ export default function Page() {
           <HomeView />
           <div className="locks" id="locks" aria-hidden="true">
             {PROJECTS.map((p) => (
-              <div className="lock u" key={p.id} data-lock={p.id}>
+              <div className="lock" key={p.id} data-lock={p.id}>
                 <div className="box" />
                 <b>{p.tag}</b>
                 <span>{p.kind}</span>
@@ -34,7 +34,7 @@ export default function Page() {
           <SoonView />
         </div>
         <BottomBar />
-        <div className="toast u" id="toast" hidden />
+        <div className="toast" id="toast" hidden />
       </div>
       {/* the hologram animates every frame while it unfolds, so it floats above the bent glass instead of inside it */}
       <Hologram />
