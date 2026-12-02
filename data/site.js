@@ -82,8 +82,6 @@ export const CHANNELS = [
   { key: 'projects', label: 'Projects', href: '#projects' },
   { key: 'about', label: 'About', href: '#about' },
   { key: 'hackathons', label: 'Hackathons', href: '#hackathons', soon: 'Hackathons' },
-  { key: 'pitches', label: 'Pitches', href: '#pitches', soon: 'Pitch videos' },
-  { key: 'beyond', label: 'Beyond code', href: '#beyond', soon: 'Beyond code' },
 ];
 
 export const HOME_STATS = [
