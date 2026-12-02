@@ -297,7 +297,7 @@ dl.stats dd{margin:0}
 .soonv .panel{max-width:520px}
 .soonv .win-body{padding:28px}
 .soonv .dimtxt{color:var(--color-accent)}
-.soonv .name{font-size:clamp(48px, 6vw, 80px)}
+.soonv .name{font-size:clamp(40px, 4.6vw, 64px);overflow-wrap:normal}
 .soonv .bio{margin-bottom:28px}
 
 /* about: a small desktop of Windows 98 windows, scattered off the grid like the home page */
