@@ -2,6 +2,7 @@ import CrtFilter from '@/components/CrtFilter';
 import HomeView from '@/components/HomeView';
 import ProjectsView from '@/components/ProjectsView';
 import SoonView from '@/components/SoonView';
+import AboutView from '@/components/AboutView';
 import BottomBar from '@/components/BottomBar';
 import BootScreen from '@/components/BootScreen';
 import Overlays from '@/components/Overlays';
@@ -31,6 +32,7 @@ export default function Page() {
             ))}
           </div>
           <ProjectsView />
+          <AboutView />
           <SoonView />
         </div>
         <BottomBar />
