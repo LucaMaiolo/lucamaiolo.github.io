@@ -19,10 +19,10 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#060606',
+  themeColor: '#ffffff',
 };
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Archivo:wdth,wght@62..125,100..900&family=Permanent+Marker&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&family=IBM+Plex+Sans:wght@500&family=Permanent+Marker&display=swap';
 
 export default function RootLayout({ children }) {
   return (
