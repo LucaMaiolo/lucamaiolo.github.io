@@ -252,7 +252,6 @@ dl.stats dd{margin:0}
 .bar .ext:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-3px}
 .toast{position:fixed;z-index:7;left:50%;bottom:72px;transform:translateX(-50%);background:var(--color-graphite);color:var(--color-graphite-ink);padding:8px 16px;font-family:var(--font-display);font-weight:500;border-radius:var(--radius-input)}
 
-[data-scramble].glitching{text-shadow:-1px 0 var(--color-accent-2)}
 
 /* CRT glass: scanlines, a soft vignette and a slow rolling band. The bend itself is the #crtf filter. */
 #crt{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
