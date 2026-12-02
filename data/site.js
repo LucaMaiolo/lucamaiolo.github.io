@@ -37,11 +37,37 @@ export const PROJECTS = [
   },
 ];
 
+// About page, laid out like a record's liner notes: side A is code, side B is everything else.
+// Each `see` points at the place on this site (or off it) where you can check the claim.
+export const ABOUT = {
+  intro: [
+    'I\u2019m a Computer Science student at John Abbott College in Montreal, finishing in June 2027.',
+    'I like building things people actually use, mostly in React, and then finding out how they break. That second part is pulling me toward cybersecurity.',
+  ],
+  facts: [
+    ['Based in', 'Montreal, QC'],
+    ['Studying', 'Computer Science, John Abbott College'],
+    ['Graduating', 'June 2027'],
+    ['Interested in', 'Web development, security'],
+  ],
+  sideA: [
+    { n: 'A1', t: 'React and Next.js', d: 'My strongest tool. This site is a Next.js app, with three.js drawing the deck and the sticks.', see: { t: 'View the source', h: 'https://github.com/LucaMaiolo/lucamaiolo.github.io', ext: true } },
+    { n: 'A2', t: 'Web security', d: 'An IP logger demo that shows how much one careless click gives away, and how to protect yourself.', see: { t: 'very-very-very-safe', h: '#very-safe' } },
+    { n: 'A3', t: 'JavaScript and Matter.js', d: 'Arcade hockey with physics. I wrote the shooting, the passing and the AI teammate.', see: { t: 'JACHL', h: '#jachl' } },
+    { n: 'A4', t: 'Kotlin', d: 'A marketplace where John Abbott students buy and sell used supplies to each other.', see: { t: 'JACpot', h: '#jacpot' } },
+  ],
+  sideB: [
+    { n: 'B1', t: 'Swim instructor and coach', d: 'I teach lessons to kids aged 1 to 16 and coach a competitive group aged 9 to 12. A toddler\u2019s first lesson and a race start need very different explanations.' },
+    { n: 'B2', t: 'JACMUN', d: 'John Abbott\u2019s Model UN club. I represent a country in committee, negotiate with other delegates and help write resolutions.' },
+    { n: 'B3', t: 'DJ, still learning', d: 'I\u2019m teaching myself to mix and might start posting sets on YouTube. It\u2019s also why the Projects page is a DJ deck.' },
+  ],
+};
+
 // Bottom bar channels. Pages marked `soon` show the "no signal" screen for now.
 export const CHANNELS = [
   { key: 'home', label: 'Index', href: '#' },
   { key: 'projects', label: 'Projects', href: '#projects' },
-  { key: 'about', label: 'About', href: '#about', soon: 'About' },
+  { key: 'about', label: 'About', href: '#about' },
   { key: 'hackathons', label: 'Hackathons', href: '#hackathons', soon: 'Hackathons' },
   { key: 'pitches', label: 'Pitches', href: '#pitches', soon: 'Pitch videos' },
   { key: 'beyond', label: 'Beyond code', href: '#beyond', soon: 'Beyond code' },
