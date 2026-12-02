@@ -37,11 +37,50 @@ export const PROJECTS = [
   },
 ];
 
+// About page: a little desktop of Windows 98 windows. System Properties holds the facts in three tabs,
+// Notepad holds the intro, and a small dialog holds the contact details.
+export const ABOUT = {
+  readme: [
+    'Hi, I\u2019m Luca. I study Computer Science at John Abbott College in Montreal and finish in June 2027.',
+    'I like building things people actually use, mostly in React, and then finding out how they break. That second part is pulling me toward cybersecurity.',
+    'When I\u2019m not coding I\u2019m on a pool deck, at a Model UN conference, or learning to DJ.',
+  ],
+  general: [
+    ['Registered to', 'Luca Maiolo'],
+    ['School', 'John Abbott College'],
+    ['Program', 'Computer Science'],
+    ['Graduating', 'June 2027'],
+    ['Based in', 'Montreal, QC'],
+    ['Interests', 'Web development, security'],
+  ],
+  // each skill names the project where you can see it
+  skills: [
+    { t: 'React and Next.js', d: 'My strongest tool. This site is a Next.js app.', see: { t: 'Source', h: 'https://github.com/LucaMaiolo/lucamaiolo.github.io', ext: true } },
+    { t: 'Web security', d: 'An IP logger demo that shows what one click gives away.', see: { t: 'very-very-very-safe', h: '#very-safe' } },
+    { t: 'JavaScript, Matter.js', d: 'Arcade hockey: shooting, passing and the AI teammate.', see: { t: 'JACHL', h: '#jachl' } },
+    { t: 'Kotlin', d: 'A marketplace for John Abbott students.', see: { t: 'JACpot', h: '#jacpot' } },
+    { t: 'three.js', d: 'The USB sticks and the CDJ on this site.', see: { t: 'Projects', h: '#projects' } },
+  ],
+  // the playlist window: what I've been playing on repeat lately
+  ripping: [
+    { t: 'The Ceiling', a: 'Westend, Olivia Sebastianelli' },
+    { t: 'Just A Little Bit More', a: 'Mau P' },
+    { t: 'SIGNAL', a: 'ISOKNOCK (ISOxo, Knock2), London Mars' },
+    { t: 'DON\u2019T BELIEVE IT (GRiZ Remix)', a: 'John Summit, GRiZ' },
+    { t: 'NO BROKE BOYS', a: 'Crankdat, ALLEYCVT' },
+  ],
+  offHours: [
+    { t: 'Swim instructor and coach', d: 'I teach lessons to kids aged 1 to 16 and coach a competitive group aged 9 to 12.' },
+    { t: 'JACMUN', d: 'John Abbott\u2019s Model UN club.' },
+    { t: 'DJ', d: 'Still learning to mix. It\u2019s why the Projects page is a CDJ.' },
+  ],
+};
+
 // Bottom bar channels. Pages marked `soon` show the "no signal" screen for now.
 export const CHANNELS = [
   { key: 'home', label: 'Index', href: '#' },
   { key: 'projects', label: 'Projects', href: '#projects' },
-  { key: 'about', label: 'About', href: '#about', soon: 'About' },
+  { key: 'about', label: 'About', href: '#about' },
   { key: 'hackathons', label: 'Hackathons', href: '#hackathons', soon: 'Hackathons' },
   { key: 'pitches', label: 'Pitches', href: '#pitches', soon: 'Pitch videos' },
   { key: 'beyond', label: 'Beyond code', href: '#beyond', soon: 'Beyond code' },
