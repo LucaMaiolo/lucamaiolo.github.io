@@ -372,18 +372,31 @@ dl.stats dd{margin:0}
   .devlist li{flex-direction:column;gap:4px}
 }
 
-/* boot screen: graphite, like the machine before the paper comes up */
-#boot{position:fixed;inset:0;z-index:20;background:var(--color-graphite);color:var(--color-graphite-ink);display:grid;grid-template-rows:auto 1fr auto;
-  padding-block:24px;padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
-#boot header{display:flex;justify-content:space-between;color:var(--color-graphite-muted);font-family:var(--font-display);font-weight:500}
-#boot .log{align-self:center;margin:0;max-width:560px;white-space:pre-wrap;min-height:13em;font-family:var(--font-outlier);font-size:22px;line-height:1.4}
-#boot .log .ok{color:var(--color-graphite-muted)}
-#boot .log .hot{color:var(--color-accent-2)}
-#boot footer{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-#boot .count{font-family:var(--font-display);font-weight:600;letter-spacing:var(--tracking-display);font-size:clamp(72px, 16vw, 200px);line-height:.8}
-#boot .skip{color:var(--color-graphite-muted);font-family:var(--font-display);font-weight:500}
-#boot .barline{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--color-accent-2);transform-origin:left;transform:scaleX(0)}
-#wipe{position:fixed;inset:0;z-index:21;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+/* boot screen: a black late-90s BIOS screen, grey text typed from the top left.
+   Hidden unless <html> has .booting, which a script in <head> sets before the first paint. */
+#boot{display:none;position:fixed;inset:0;z-index:20;background:#000;color:#a8a8a8;overflow:auto;
+  font-family:var(--font-outlier);font-size:clamp(15px, 3.9vw, 24px);line-height:1.2;transition:opacity .8s ease}
+#boot.out{opacity:0;pointer-events:none}
+#boot .bios,#boot .starting{box-sizing:border-box;min-height:100%;margin:0;
+  padding:max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px))}
+#boot .bios{position:relative;display:flex;flex-direction:column}
+#boot pre{font:inherit;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#boot .hi{color:#fff}
+#boot .acc{color:#ff6a55}
+#boot .cur{display:inline-block;width:.55em;height:.15em;margin-left:.05em;background:currentColor;vertical-align:baseline;animation:blink 1s steps(1) infinite}
+#boot .biosLog .cur:not(:last-child){display:none}
+#boot .biosGo{all:unset;cursor:pointer;color:#fff;margin-top:1.2em;align-self:flex-start}
+#boot .biosGo:focus{outline:none} /* the blinking cursor already marks it */
+#boot .biosFoot{margin:auto 0 0;padding-top:1.2em;color:#a8a8a8}
+/* an original badge in the top right corner, where these screens always had a logo */
+#boot .biosLogo{position:absolute;top:max(20px, env(safe-area-inset-top, 0px));right:max(20px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;align-items:center;padding:.25em .5em;border:2px solid #ff6a55;color:#ff6a55;line-height:.9;font-family:var(--font-display)}
+#boot .biosLogo b{font-size:2.2em;font-weight:700;letter-spacing:.04em}
+#boot .biosLogo span{font-size:.8em;letter-spacing:.4em;margin-right:-.4em}
+#boot .starting{color:#fff}
+@keyframes blink{50%{visibility:hidden}}
+@media (max-width: 560px){ #boot .biosLogo{font-size:12px} }
+@media (prefers-reduced-motion: reduce){ #boot{transition-duration:.2s} #boot .cur{animation:none} }
 
 @media (max-width: 860px){
   .win{translate:none}

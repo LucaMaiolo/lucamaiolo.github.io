@@ -91,11 +91,18 @@ export const HOME_STATS = [
   ['Off hours', 'Swim coach, JACMUN, DJ'],
 ];
 
-// [text, result, highlight?]
-export const BOOT_LINES = [
-  ['Mounting usb_1', 'ok'], ['Reading jacpot.kt', 'ok'], ['Reading very-very-very-safe-100-percent', '100% safe'],
-  ['Reading jachl.js', 'ok'], ['Checking hackathons', 'first one pending'], ['Warming up the deck', 'ok'], ['Loading Luca Maiolo', 'ready', true],
-];
+// The boot screen: a late-90s PC start-up (BIOS power-on self test), typed out top to bottom.
+// Each entry is one line; [label, value] pairs are lined up on the colon.
+export const BIOS = {
+  title: 'LM/OS BIOS v26.12',
+  copyright: 'Copyright (C) 2026, Luca Maiolo',
+  board: 'JAC-2027 Student Board, Montreal QC',
+  specs: [['Main Processor', 'Luca Maiolo, Computer Science'], ['Graduation', 'June 2027']],
+  memoryK: 65536,
+  // the projects show up as drives
+  drives: [['Primary Master', 'JACPOT'], ['Primary Slave', 'VERY-VERY-VERY-SAFE'], ['Secondary Master', 'JACHL'], ['Secondary Slave', 'None (first hackathon pending)']],
+  devices: ['DJ deck', 'Swim whistle', 'JACMUN placard'],
+};
 
 export const SCAN_LINES = [
   ['Mount /dev/usb', 'ok'], ['Found jacpot.kt', 'ok'], ['Found very-safe', '100% safe'],
