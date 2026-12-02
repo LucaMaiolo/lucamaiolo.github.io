@@ -334,16 +334,18 @@ dl.stats dd{margin:0}
 .devlist .see{flex:none;color:var(--color-win-link);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .devlist .see span{color:inherit}
 .devlist .see.hov,.devlist .see:focus-visible{background:var(--color-win-title);color:var(--color-win-title-ink);text-decoration:none}
-/* playlist: a dark media-player list, the same graphite as the home scan log */
-.aboutv .ripping{grid-column:2/4;grid-row:3;justify-self:end;align-self:start;width:min(420px, 100%);box-sizing:border-box;translate:-8px 20px;z-index:2}
-.ripping .win-body{padding:6px 0;background:var(--color-graphite);color:var(--color-graphite-ink)}
-.playlist{list-style:none;margin:0;padding:0;font-family:var(--font-outlier);font-size:20px;line-height:1.1}
-.playlist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:7px 14px}
-.playlist li:first-child{background:var(--color-accent);color:var(--color-accent-ink)}
-.playlist .no{color:var(--color-graphite-muted)}
-.playlist li:first-child .no,.playlist li:first-child .tr span{color:inherit}
-.playlist .tr b{display:block;font-weight:400}
-.playlist .tr span{display:block;color:var(--color-graphite-muted);font-size:18px}
+/* playlist: a Windows 98 list view (column headers, sunken white list, navy selected row) */
+.aboutv .ripping{grid-column:2/4;grid-row:3;justify-self:end;align-self:start;width:min(480px, 100%);box-sizing:border-box;translate:-8px 20px;z-index:2}
+.ripping .win-body{background:var(--color-win-face);box-shadow:none;padding:8px 6px 4px}
+.listview{background:var(--color-win-light);box-shadow:var(--win-sunken);padding:2px;overflow-x:auto}
+.playlist{width:100%;border-collapse:collapse;font-size:15px;line-height:1.25}
+.playlist th{position:relative;text-align:left;font-weight:400;padding:3px 8px;background:var(--color-win-face);box-shadow:var(--win-raised);white-space:nowrap}
+.playlist td{padding:6px 8px;vertical-align:top}
+.playlist td.no{color:var(--color-muted);text-align:right;width:1%}
+.playlist tbody tr:first-child td{background:var(--color-win-title);color:var(--color-win-title-ink)}
+.playlist td:last-child{color:var(--color-ink-2)}
+.playlist tbody tr:first-child td:last-child{color:var(--color-win-title-ink)}
+.ripping .status{margin:6px 0 0;padding:2px 8px;font-size:14px;box-shadow:var(--win-tray)}
 /* contact dialog */
 .contact .win-body{background:var(--color-win-face);box-shadow:none;padding:12px 8px 8px}
 .fld{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin-bottom:14px}

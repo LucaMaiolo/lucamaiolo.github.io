@@ -64,14 +64,23 @@ export default function AboutView() {
         </Panel>
 
         <Panel className="ripping" title="Songs I’ve been ripping">
-          <ol className="playlist">
-            {ABOUT.ripping.map((s, i) => (
-              <li key={s.t}>
-                <span className="no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="tr"><b>{s.t}</b><span>{s.a}</span></span>
-              </li>
-            ))}
-          </ol>
+          <div className="listview">
+            <table className="playlist">
+              <thead>
+                <tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Artist</th></tr>
+              </thead>
+              <tbody>
+                {ABOUT.ripping.map((s, i) => (
+                  <tr key={s.t}>
+                    <td className="no">{i + 1}</td>
+                    <td>{s.t}</td>
+                    <td>{s.a}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="status">{ABOUT.ripping.length} songs on repeat</p>
         </Panel>
 
         <Panel className="contact" title="Get in touch">
