@@ -19,11 +19,12 @@ The site is styled as **LM/OS**, a small retro operating system on a curved CRT 
 
 | Path | What it is |
 | --- | --- |
-| `data/site.js` | All the content: projects, nav channels, boot and scan lines, contact |
+| `data/site.js` | All the content: projects, nav channels, BIOS boot text, scan lines, contact |
 | `app/layout.jsx` | Page shell, metadata, fonts |
 | `app/page.jsx` | Puts the views together into one screen |
 | `components/` | `HomeView`, `ProjectsView`, `Hologram`, `BottomBar`, `BootScreen` and the smaller pieces |
-| `lib/lmos.js` | The runtime: 3D scenes, hash routing, boot loader, TV channel switch, CRT curve |
+| `lib/lmos.js` | The runtime: 3D scenes, hash routing, BIOS boot screen, TV channel switch, CRT curve |
+| `lib/jingle.js` | The start-up chime, synthesized with Web Audio (no audio file) |
 | `public/assets/models/` | 3D models for the deck and USB sticks |
 | `.github/workflows/deploy.yml` | Builds the site and publishes it to GitHub Pages |
 
