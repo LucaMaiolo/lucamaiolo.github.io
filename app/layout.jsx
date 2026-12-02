@@ -19,10 +19,10 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#060606',
+  themeColor: '#ffffff',
 };
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Archivo:wdth,wght@62..125,100..900&family=Permanent+Marker&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&family=IBM+Plex+Sans:wght@500&family=Permanent+Marker&display=swap';
 
 export default function RootLayout({ children }) {
   return (
@@ -32,6 +32,10 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link rel="stylesheet" href={FONTS} />
+        {/* without the runtime, show every project card as plain text instead of the deck */}
+        <noscript>
+          <style>{'#holo [data-project][hidden]{display:block!important}#holo{position:static;opacity:1;width:auto;margin:24px var(--side)}.pv,.locks,.crate,.deckstat,.pvhint,.pvtitle,[data-eject]{display:none!important}'}</style>
+        </noscript>
       </head>
       <body>{children}</body>
     </html>

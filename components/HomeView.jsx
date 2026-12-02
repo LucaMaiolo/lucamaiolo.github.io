@@ -2,22 +2,20 @@ import Panel from './Panel';
 import Stats from './Stats';
 import { HOME_STATS, PROJECTS } from '@/data/site';
 
-const plain = { textTransform: 'none', letterSpacing: 0 };
-
 // Home: a scroll story. One USB stick spins, the other two slide out, then "Load projects".
 // The scan log and stats stay pinned for the whole story, so they live in the same section as the button.
 export default function HomeView() {
   return (
     <div className="view" id="home">
-      <section className="chapter ch1 gutter u">
+      <section className="chapter ch1 gutter">
         <Panel className="tl" marked>
-          <h1 className="name" style={{ textTransform: 'none' }}>Luca<br />Maiolo</h1>
-          <p className="bio" style={plain}>
+          <h1 className="name display">Luca<br />Maiolo</h1>
+          <p className="bio">
             Computer Science student at John Abbott College in Montreal. I build web apps and study how they get broken into.
           </p>
+          <a className="btn" href="#projects" data-scramble=""><span>Load projects</span></a>
         </Panel>
-        <Panel as="nav" className="tr quick" aria-label="Projects">
-          <p className="dimtxt">Jump to a project</p>
+        <Panel as="nav" className="tr quick" aria-label="Projects" title="Jump to a project">
           <ul>
             {PROJECTS.map((p) => (
               <li key={p.id}>
@@ -30,25 +28,24 @@ export default function HomeView() {
             ))}
           </ul>
         </Panel>
-        <Panel className="bl">
+        <Panel className="bl" title="Profile">
           <Stats rows={HOME_STATS} />
         </Panel>
         <div className="br"><span className="scrollcue">Scroll<i aria-hidden="true" /></span></div>
       </section>
 
-      <section className="chapter ch2 gutter u">
-        <Panel className="scanlog">
+      <section className="chapter ch2 gutter">
+        <Panel className="scanlog" title="Scan log">
           <pre id="scanlog" aria-live="off" />
         </Panel>
-        <Panel className="offhours">
-          <p className="dimtxt">Away from the keyboard</p>
+        <Panel className="offhours" title="Away from the keyboard">
           <p>I teach swimming to kids aged 1 to 16 and coach a competitive group aged 9 to 12.</p>
           <p>I debate with JACMUN, John Abbott&rsquo;s Model UN club, and I&rsquo;m learning to DJ, which is where the deck on the next page comes from.</p>
         </Panel>
         <div className="cta">
           <p>Three projects, one stick each</p>
-          <button type="button" className="load" id="loadBtn" data-scramble="">
-            <span className="sq" aria-hidden="true" /><span>Load projects</span>
+          <button type="button" className="btn load" id="loadBtn" data-scramble="">
+            <span>Load projects</span>
           </button>
         </div>
       </section>

@@ -4,13 +4,13 @@ import Panel from './Panel';
 export default function SoonView() {
   return (
     <div className="view" id="soon" hidden>
-      <section className="chapter soonv gutter u">
-        <Panel marked>
+      <section className="chapter soonv gutter">
+        <Panel marked title="No signal">
           <p className="dimtxt">No signal on this channel yet</p>
-          <h1 className="name" id="soonTitle">About</h1>
+          <h1 className="name display" id="soonTitle">About</h1>
           <p className="bio">This page is next on the build list.</p>
-          <a className="load" href="#" data-scramble="">
-            <span className="sq" aria-hidden="true" /><span>Back to index</span>
+          <a className="btn" href="#" data-scramble="">
+            <span>Back to index</span>
           </a>
         </Panel>
       </section>

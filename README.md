@@ -31,6 +31,10 @@ React renders every view as static HTML at build time, so the project details ar
 
 To add or change a project, edit `data/site.js`. The crate list, the USB stickers, the deck screen and the hologram card all read from it.
 
+## Credits
+
+- CDJ model: ["DJ disc"](https://sketchfab.com/3d-models/dj-disc-4115b33db36c4f768bfecb2da2272b82) by photon (that one larry), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the black CDJ-2000nexus is used, converted from USDZ to `public/assets/models/cdj.glb`, with a screen quad added over its display.
+
 ## Run it locally
 
 ```bash
