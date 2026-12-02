@@ -80,6 +80,10 @@ body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:v
 #screen.curved{filter:url(#crtf)}
 #scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;outline:none;overscroll-behavior:none}
 #scroller::-webkit-scrollbar{display:none}
+/* Lenis smooth scroll (its recommended CSS, for a scrolling element instead of the page) */
+#scroller.lenis-smooth{scroll-behavior:auto!important}
+#scroller.lenis-stopped{overflow:clip}
+#scroller [data-lenis-prevent]{overscroll-behavior:contain}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}

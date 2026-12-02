@@ -21,6 +21,8 @@ export default function Page() {
       <canvas id="scene" aria-hidden="true" />
       <div id="screen">
         <div id="scroller" tabIndex={-1}>
+          {/* one content box for Lenis (smooth scroll) to measure */}
+          <div id="scrollContent">
           <HomeView />
           <div className="locks" id="locks" aria-hidden="true">
             {PROJECTS.map((p) => (
@@ -34,6 +36,7 @@ export default function Page() {
           <ProjectsView />
           <AboutView />
           <SoonView />
+          </div>
         </div>
         <BottomBar />
         <div className="toast" id="toast" hidden />
