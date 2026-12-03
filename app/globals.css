@@ -66,10 +66,17 @@
   --dur-micro:120ms;
   --ease-out:cubic-bezier(.2,.7,.3,1);
   --edge:40px;          /* keeps text inside the curved glass */
-  --side:max(var(--edge), calc((100% - 1520px) / 2)); /* gutters grow past 1520, the HUD does not */
+  /* --ui scales the windows and the taskbar up on big screens (1 everywhere else). The HUD column grows with it */
+  --ui:1;
+  --side:max(var(--edge), calc((100% - 1520px * var(--ui)) / 2)); /* gutters grow past the HUD column, the HUD does not */
+  --barh:calc(52px * var(--ui)); /* the taskbar's height: anything pinned to the bottom sits on top of it */
   color-scheme:light;
 }
 @media (max-width: 860px){ :root{ --edge:16px } }
+@media (min-width: 1800px) and (min-height: 950px){ :root{ --ui:1.2 } }
+@media (min-width: 2400px) and (min-height: 1300px){ :root{ --ui:1.45 } }
+/* the windows' insides (and the taskbar's) zoom with --ui; the frames keep their place, sized below in --ui steps */
+.win:not(#holo) > .win-title,.win:not(#holo) > .win-body,.bar > nav,.bar > .right{zoom:var(--ui)}
 html{scroll-behavior:auto}
 html,body{overflow:clip}
 [hidden]{display:none!important}
@@ -95,7 +102,7 @@ button{font:inherit;color:inherit}
 /* type */
 .display{font-family:var(--font-display);font-weight:600;line-height:1.02;letter-spacing:var(--tracking-display);color:var(--color-ink);text-wrap:balance;overflow-wrap:break-word;min-width:0}
 .name{margin:0 0 20px;font-size:clamp(64px, 7.4vw, 120px)}
-.bio{margin:0;font-size:clamp(18px, 1.5vw, 21px);line-height:1.45;max-width:28ch;text-wrap:pretty;color:var(--color-ink-2)}
+.bio{margin:0;font-size:clamp(18px, 1.5vw, calc(21px * var(--ui)));line-height:1.45;max-width:28ch;text-wrap:pretty;color:var(--color-ink-2)}
 .dimtxt{margin:0 0 12px;font-family:var(--font-display);font-weight:500;font-size:14px;color:var(--color-muted)}
 
 /* panels over the 3D: hairline edges, cut on two opposite corners */
@@ -147,11 +154,11 @@ dl.stats dd{margin:0}
 .hbtn.soon:active{box-shadow:var(--win-raised);padding-top:0}
 
 /* home chapter 1: the stick, the name, the menu */
-.chapter{min-height:100vh;box-sizing:border-box;display:grid;padding-block:32px 72px}
-.ch1{grid-template-columns:minmax(0,560px) 1fr minmax(0,320px);grid-template-rows:auto 1fr auto}
+.chapter{min-height:100vh;box-sizing:border-box;display:grid;padding-block:32px calc(var(--barh) + 20px)}
+.ch1{grid-template-columns:minmax(0,calc(560px * var(--ui))) 1fr minmax(0,calc(320px * var(--ui)));grid-template-rows:auto 1fr auto}
 .ch1 .tl{grid-column:1;grid-row:1;justify-self:start;max-width:100%;box-sizing:border-box;padding:0}
 .ch1 .tl .btn{margin-top:28px}
-.ch1 .bl{grid-column:1;grid-row:3;justify-self:start;width:min(340px, 100%);box-sizing:border-box;translate:48px -24px}
+.ch1 .bl{grid-column:1;grid-row:3;justify-self:start;width:min(calc(340px * var(--ui)), 100%);box-sizing:border-box;translate:48px -24px}
 .ch1 .tr{grid-column:3;grid-row:1;justify-self:end;align-self:start;width:100%;box-sizing:border-box;padding:4px;translate:-24px 40px}
 .ch1 .br{grid-column:3;grid-row:3;align-self:end;text-align:right;color:var(--color-muted)}
 /* phone-only pieces: on wider screens the hero wrapper drops out of the grid and the stages are not drawn */
@@ -172,7 +179,7 @@ dl.stats dd{margin:0}
 .quick a:active{transform:translateY(1px)}
 
 /* home chapter 2: the scan log, the off-hours note, the load button */
-.ch2{min-height:140vh;grid-template-columns:minmax(0,320px) 1fr minmax(0,320px);grid-template-rows:auto 1fr;align-content:stretch}
+.ch2{min-height:140vh;grid-template-columns:minmax(0,calc(320px * var(--ui))) 1fr minmax(0,calc(320px * var(--ui)));grid-template-rows:auto 1fr;align-content:stretch}
 .ch2 .offhours{grid-column:3;grid-row:1/span 2;align-self:start;position:sticky;top:32px;justify-self:end;width:100%;box-sizing:border-box;translate:-12px 104px}
 .ch2 .scanlog{grid-column:1;grid-row:1/span 2;position:sticky;top:32px;align-self:start;justify-self:start;width:100%;box-sizing:border-box;translate:20px 24px}
 .scanlog pre{margin:0;font-family:var(--font-outlier);font-size:19px;line-height:1.3;white-space:pre-wrap;min-height:9em}
@@ -182,7 +189,7 @@ dl.stats dd{margin:0}
 .offhours p:last-child{margin-bottom:0}
 .ch2 .cta{grid-column:1/-1;grid-row:2;align-self:end;display:grid;justify-items:center;gap:20px;text-align:center;padding-bottom:48px}
 /* with the runtime on, the button waits below the screen and slides up as the middle stick flips, so nobody has to hunt for it */
-.js .ch2 .cta{position:fixed;z-index:5;left:50%;bottom:80px;padding-bottom:0;translate:-50% calc(100% + 120px);opacity:0;pointer-events:none;
+.js .ch2 .cta{position:fixed;z-index:5;left:50%;bottom:calc(var(--barh) + 28px);padding-bottom:0;translate:-50% calc(100% + 120px);opacity:0;pointer-events:none;
   transition:translate .45s var(--ease-out), opacity .2s linear}
 .js .ch2 .cta.up{translate:-50% 0;opacity:1;pointer-events:auto}
 .ch2 .cta p{margin:0;color:var(--color-ink-2);font-family:var(--font-display);font-weight:500;font-size:18px}
@@ -198,7 +205,7 @@ dl.stats dd{margin:0}
 
 /* projects: the deck */
 .pv{height:100vh}
-.crate{position:fixed;z-index:2;top:32px;left:max(var(--side), env(safe-area-inset-left, 0px));width:min(300px, calc(100% - 32px));box-sizing:border-box;padding:4px;translate:20px 56px}
+.crate{position:fixed;z-index:2;top:32px;left:max(var(--side), env(safe-area-inset-left, 0px));width:min(calc(300px * var(--ui)), calc(100% - 32px));box-sizing:border-box;padding:4px;translate:20px 56px}
 .crate p{margin:0;padding:8px 12px;color:var(--color-muted);font-size:14px}
 .crate ul{list-style:none;margin:0;padding:0}
 #crateList button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:4px 16px;border-top:var(--rule-hair) solid var(--color-rule);font-family:var(--font-display);font-weight:500;
@@ -209,13 +216,13 @@ dl.stats dd{margin:0}
 #crateList button.hov .st,#crateList button[aria-pressed="true"] .st{color:var(--color-win-title-ink)}
 #crateList button:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
 #crateList button:active{transform:translateY(1px)}
-.pvhint{position:fixed;z-index:2;left:50%;bottom:72px;transform:translateX(-50%);margin:0;color:var(--color-ink-2);font-family:var(--font-display);font-weight:500;white-space:nowrap}
-.credit{position:fixed;z-index:2;right:max(var(--side), env(safe-area-inset-right, 0px));bottom:64px;margin:0;font-size:13px;color:var(--color-muted)}
+.pvhint{position:fixed;z-index:2;left:50%;bottom:calc(var(--barh) + 20px);transform:translateX(-50%);margin:0;color:var(--color-ink-2);font-family:var(--font-display);font-weight:500;white-space:nowrap}
+.credit{position:fixed;z-index:2;right:max(var(--side), env(safe-area-inset-right, 0px));bottom:calc(var(--barh) + 12px);margin:0;font-size:13px;color:var(--color-muted)}
 .credit a{text-decoration:underline 1px var(--color-rule-2);text-underline-offset:3px}
 .credit a.hov,.credit a:focus-visible{color:var(--color-ink)}
 .pvtitle{position:fixed;z-index:2;top:24px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
 .pvtitle .name{font-size:clamp(40px, 4.4vw, 64px);margin:0}
-.deckstat{position:fixed;z-index:2;top:32px;right:max(var(--side), env(safe-area-inset-right, 0px));width:300px;box-sizing:border-box;translate:-24px 104px}
+.deckstat{position:fixed;z-index:2;top:32px;right:max(var(--side), env(safe-area-inset-right, 0px));width:min(calc(300px * var(--ui)), calc(100% - 32px));box-sizing:border-box;translate:-24px 104px}
 .deckstat dd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .deckstat dd.hot{color:var(--color-accent);font-weight:500}
 
@@ -257,6 +264,13 @@ dl.stats dd{margin:0}
 .bar .ext{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--color-win-link);text-decoration:underline 1px transparent;text-underline-offset:3px}
 .bar .ext.hov{text-decoration-color:currentColor}
 .bar .ext:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-3px}
+/* small laptops and narrow browser windows: the taskbar buttons drop their fixed width so the tray never gets pushed off */
+@media (min-width: 861px) and (max-width: 1100px){
+  .bar nav a{min-width:0;padding:0 14px}
+  .bar .clock{padding:0 8px}
+  .bar .ext{padding:0 6px}
+  .bar .bin-l{display:none} /* the Recycle Bin shows just its icon and count here */
+}
 /* the Recycle Bin: closed windows land here. The button shows up in the tray once something is in it,
    and opens a Start-menu style list (navy side banner) to restore them */
 .bar .binwrap{position:relative;display:inline-flex}
@@ -286,7 +300,7 @@ dl.stats dd{margin:0}
   .bar .bin-l{display:none} /* phones: just the bin and its count */
   .binmenu{right:auto;left:0} /* the bin sits at the left end of the tray here, so the list opens rightwards */
 }
-.toast{position:fixed;z-index:7;left:50%;bottom:72px;transform:translateX(-50%);background:var(--color-graphite);color:var(--color-graphite-ink);padding:8px 16px;font-family:var(--font-display);font-weight:500;border-radius:var(--radius-input)}
+.toast{position:fixed;z-index:7;left:50%;bottom:calc(var(--barh) + 20px);transform:translateX(-50%);background:var(--color-graphite);color:var(--color-graphite-ink);padding:8px 16px;font-family:var(--font-display);font-weight:500;border-radius:var(--radius-input)}
 
 
 /* CRT glass: scanlines, a soft vignette and a slow rolling band. The bend itself is the #crtf filter. */
@@ -330,19 +344,19 @@ dl.stats dd{margin:0}
 
 /* dead channels */
 .soonv{display:grid;place-items:center}
-.soonv .panel{max-width:520px}
+.soonv .panel{max-width:calc(520px * var(--ui))}
 .soonv .win-body{padding:28px}
 .soonv .dimtxt{color:var(--color-accent)}
 .soonv .name{font-size:clamp(40px, 4.6vw, 64px);overflow-wrap:normal}
 .soonv .bio{margin-bottom:28px}
 
 /* about: a small desktop of Windows 98 windows, scattered off the grid like the home page */
-.aboutv{min-height:100vh;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,500px) minmax(0,580px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:24px 40px;padding-block:32px 96px;
+.aboutv{min-height:100vh;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,calc(500px * var(--ui))) minmax(0,calc(580px * var(--ui))) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:24px 40px;padding-block:32px calc(var(--barh) + 44px);
   padding-left:var(--side);padding-right:var(--side);align-items:start}
 .aboutv > .name{grid-column:1;grid-row:1;margin:0}
 .aboutv .readme{grid-column:1;grid-row:2;translate:24px 0}
 .aboutv .sysprops{grid-column:2;grid-row:1/span 3;translate:0 48px}
-.aboutv .contact{grid-column:1/3;grid-row:3;justify-self:start;align-self:start;width:min(400px, 100%);box-sizing:border-box;translate:150px 12px}
+.aboutv .contact{grid-column:1/3;grid-row:3;justify-self:start;align-self:start;width:min(calc(400px * var(--ui)), 100%);box-sizing:border-box;translate:150px 12px}
 /* Notepad: the DOS face, black on white */
 .readme .win-body{padding:0}
 .readme .txt{padding:14px 16px;font-family:var(--font-outlier);font-size:22px;line-height:1.25;color:var(--color-win-text)}
@@ -371,7 +385,7 @@ dl.stats dd{margin:0}
 .devlist .see span{color:inherit}
 .devlist .see.hov,.devlist .see:focus-visible{background:var(--color-win-title);color:var(--color-win-title-ink);text-decoration:none}
 /* playlist: a Windows 98 list view (column headers, sunken white list, navy selected row) */
-.aboutv .ripping{grid-column:2/4;grid-row:3;justify-self:end;align-self:start;width:min(480px, 100%);box-sizing:border-box;translate:-8px 20px;z-index:2}
+.aboutv .ripping{grid-column:2/4;grid-row:3;justify-self:end;align-self:start;width:min(calc(480px * var(--ui)), 100%);box-sizing:border-box;translate:-8px 20px;z-index:2}
 .ripping .win-body{background:var(--color-win-face);box-shadow:none;padding:8px 6px 4px}
 .listview{background:var(--color-win-light);box-shadow:var(--win-sunken);padding:2px;overflow-x:auto}
 .playlist{width:100%;border-collapse:collapse;font-size:15px;line-height:1.25}
@@ -478,6 +492,19 @@ dl.stats dd{margin:0}
   .load{font-size:17px;min-height:52px;padding:0 24px}
 }
 @media (max-width: 380px){ .bar nav a{font-size:13px;padding:0 2px} }
+/* tablets and narrow windows: room for the channels and the tray on one row again */
+@media (min-width: 700px) and (max-width: 860px){
+  :root{--barh:calc(52px + env(safe-area-inset-bottom, 0px))}
+  .bar{flex-direction:row;align-items:center;gap:8px}
+  .bar nav{flex:1 1 auto}
+  .bar .right{flex:none;min-height:44px;padding:0 4px 0 0;gap:2px}
+  .bar .clock,.bar .ext{min-height:44px}
+}
+/* short laptop screens: pull the home windows in so they don't land on the name block or the Load button */
+@media (min-width: 861px) and (max-height: 760px){
+  .ch1 .tr{translate:-24px 16px}
+  .ch1 .bl{translate:48px 12px}
+}
 /* short windows: keep the stick labels and the Load button clear of each other */
 @media (max-height: 700px){
   .lock span{display:none}
