@@ -1,4 +1,3 @@
-import CrtFilter from '@/components/CrtFilter';
 import HomeView from '@/components/HomeView';
 import ProjectsView from '@/components/ProjectsView';
 import SoonView from '@/components/SoonView';
@@ -11,13 +10,11 @@ import LmosRuntime from '@/components/LmosRuntime';
 import { PROJECTS } from '@/data/site';
 
 // The whole site is one "screen": every view is rendered here as static HTML at build time,
-// and LmosRuntime brings it to life in the browser (3D scenes, routing, CRT effects).
+// and LmosRuntime brings it to life in the browser (3D scenes, routing, channel switches).
 export default function Page() {
   return (
     <>
-      <CrtFilter />
-      {/* the 3D canvas sits under the bent glass, not inside it: it bends itself on the GPU,
-          so the SVG bend only has to redo the (mostly still) text layer */}
+      {/* the 3D canvas sits under the page content */}
       <canvas id="scene" aria-hidden="true" />
       <div id="screen">
         <div id="scroller" tabIndex={-1}>
@@ -41,7 +38,7 @@ export default function Page() {
         <BottomBar />
         <div className="toast" id="toast" hidden />
       </div>
-      {/* the hologram animates every frame while it unfolds, so it floats above the bent glass instead of inside it */}
+      {/* the hologram animates every frame while it unfolds, so it sits outside #screen on its own layer */}
       <Hologram />
       <BootScreen />
       <Overlays />

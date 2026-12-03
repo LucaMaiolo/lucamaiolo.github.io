@@ -1,5 +1,5 @@
 /* Hallmark · redesign: full · theme: Cobalt (by request) · genre: modern-minimal · hero: Stage · nav: bottom command bar · footer: none, the bar is the chrome · signature: the one USB stick with Luca's name, filling the first screen · field: none, the 3D scene is the ground
- * pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, Cobalt is a developer-tool paper; kept the deck, the sticks and the CRT bend so it stays LM/OS, and skipped the ASCII field because the site has no traffic to draw
+ * pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, Cobalt is a developer-tool paper; kept the deck and the sticks so it stays LM/OS, and skipped the ASCII field because the site has no traffic to draw
  * surface: absolute (white, by request) · built: Hallmark · redesign: full · edited: white room, Windows 98 taskbar and draggable windows by request · v2.0.0 */
 /* Hallmark · waive 77 · three chapters and the deck, a scroll story around one 3D object · the page is a scroll story around the USB stick, not a landing strip */
 /* Hallmark · waive 59 · the gap between chapters is scroll distance for the stick to split · the scroll story drives the 3D sticks, so the chapters are paced by the camera */
@@ -9,7 +9,7 @@
 /* Hallmark · the panels are drawn as Windows 98 windows at the owner's request (floor 11, 47a, overridden by the owner): LM/OS is a retro operating system, and the windows are real, draggable and closable */
 /* Hallmark · dismissed 25 · .offhours p is a two-line note in a 320px side panel, not running prose */
 
-/* Layout: a CRT operating system. Home is a scroll story around one USB stick; Projects is the deck, where a loaded stick's details live on the screen and lift out as a card on scroll. */
+/* Layout: a retro operating system. Home is a scroll story around one USB stick; Projects is the deck, where a loaded stick's details live on the screen and lift out as a card on scroll. */
 :root{
   --color-paper:#fff;                      /* the room, behind the 3D: white, by request */
   --color-paper-2:oklch(96.2% 0.008 252);
@@ -46,9 +46,6 @@
   --win-raised:inset -1px -1px 0 var(--color-win-dark), inset 1px 1px 0 var(--color-win-light), inset -2px -2px 0 var(--color-win-shadow), inset 2px 2px 0 var(--color-win-face-light);
   --win-sunken:inset -1px -1px 0 var(--color-win-light), inset 1px 1px 0 var(--color-win-dark), inset -2px -2px 0 var(--color-win-face-light), inset 2px 2px 0 var(--color-win-shadow);
   --win-tray:inset -1px -1px 0 var(--color-win-light), inset 1px 1px 0 var(--color-win-shadow);
-  --color-scan:oklch(21% 0.028 262 / .05);
-  --color-vignette:oklch(21% 0.028 262 / .14);
-  --color-roll:oklch(21% 0.028 262 / .025);
   --color-mask:oklch(21% 0.028 262);       /* mask alpha only, never painted */
   --font-display:"Pixelify Sans", Tahoma, sans-serif;   /* a pixel sans, in the spirit of Windows 98's MS Sans Serif */
   --font-body:"Pixelify Sans", Tahoma, sans-serif;
@@ -65,7 +62,7 @@
   --shadow-key-press:inset 0 1px 2px oklch(21% 0.028 262 / 0.14);
   --dur-micro:120ms;
   --ease-out:cubic-bezier(.2,.7,.3,1);
-  --edge:40px;          /* keeps text inside the curved glass */
+  --edge:40px;          /* side gutter on desktop */
   /* --ui scales the windows and the taskbar up on big screens (1 everywhere else). The HUD column grows with it */
   --ui:1;
   --side:max(var(--edge), calc((100% - 1520px * var(--ui)) / 2)); /* gutters grow past the HUD column, the HUD does not */
@@ -82,9 +79,8 @@ html,body{overflow:clip}
 [hidden]{display:none!important}
 body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
 ::selection{background:var(--color-accent-wash);color:var(--color-ink)}
-/* everything on the "tube" lives in #screen, which is bent as one sheet; #scroller does the scrolling inside it */
+/* the page lives in #screen; #scroller does the scrolling inside it */
 #screen{position:fixed;inset:0;z-index:1;overflow:hidden}
-#screen.curved{filter:url(#crtf)}
 #scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;outline:none;overscroll-behavior:none}
 #scroller::-webkit-scrollbar{display:none}
 /* Lenis smooth scroll (its recommended CSS, for a scrolling element instead of the page) */
@@ -141,7 +137,7 @@ dl.stats dd{margin:0}
   font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1;box-shadow:var(--shadow-key);
   transition:transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out)}
 .btn{background:var(--color-accent);border-color:var(--color-accent-edge);color:var(--color-accent-ink);box-shadow:var(--shadow-key-accent)}
-.btn.hov{transform:translateY(-1px)}
+.btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(3px);box-shadow:var(--shadow-key-press)}
 /* buttons inside windows: Windows 98 push buttons. The default one carries the extra black ring */
 .hbtn{display:inline-flex;align-items:center;min-height:44px;min-width:96px;justify-content:center;padding:0 20px;box-sizing:border-box;cursor:pointer;
@@ -174,8 +170,8 @@ dl.stats dd{margin:0}
   transition:background-color var(--dur-micro) var(--ease-out)}
 .quick .d{width:10px;height:10px;border-radius:2px;background:var(--c)}
 .quick .st{grid-column:2;color:var(--color-muted);font-family:var(--font-body);font-weight:400;font-size:14px}
-.quick a.hov,.quick a:focus-visible{background:var(--color-win-title);color:var(--color-win-title-ink)}
-.quick a.hov .st,.quick a:focus-visible .st{color:var(--color-win-title-ink)}
+.quick a:hover,.quick a:focus-visible{background:var(--color-win-title);color:var(--color-win-title-ink)}
+.quick a:hover .st,.quick a:focus-visible .st{color:var(--color-win-title-ink)}
 .quick a:active{transform:translateY(1px)}
 
 /* home chapter 2: the scan log, the off-hours note, the load button */
@@ -212,14 +208,14 @@ dl.stats dd{margin:0}
   transition:background-color var(--dur-micro) var(--ease-out)}
 #crateList button .d{width:10px;height:10px;border-radius:2px;background:var(--c)}
 #crateList button .st{color:var(--color-muted);font-family:var(--font-body);font-size:14px}
-#crateList button.hov,#crateList button[aria-pressed="true"]{background:var(--color-win-title);color:var(--color-win-title-ink)}
-#crateList button.hov .st,#crateList button[aria-pressed="true"] .st{color:var(--color-win-title-ink)}
+#crateList button:hover,#crateList button[aria-pressed="true"]{background:var(--color-win-title);color:var(--color-win-title-ink)}
+#crateList button:hover .st,#crateList button[aria-pressed="true"] .st{color:var(--color-win-title-ink)}
 #crateList button:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
 #crateList button:active{transform:translateY(1px)}
 .pvhint{position:fixed;z-index:2;left:50%;bottom:calc(var(--barh) + 20px);transform:translateX(-50%);margin:0;color:var(--color-ink-2);font-family:var(--font-display);font-weight:500;white-space:nowrap}
 .credit{position:fixed;z-index:2;right:max(var(--side), env(safe-area-inset-right, 0px));bottom:calc(var(--barh) + 12px);margin:0;font-size:13px;color:var(--color-muted)}
 .credit a{text-decoration:underline 1px var(--color-rule-2);text-underline-offset:3px}
-.credit a.hov,.credit a:focus-visible{color:var(--color-ink)}
+.credit a:hover,.credit a:focus-visible{color:var(--color-ink)}
 .pvtitle{position:fixed;z-index:2;top:24px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
 .pvtitle .name{font-size:clamp(40px, 4.4vw, 64px);margin:0}
 .deckstat{position:fixed;z-index:2;top:32px;right:max(var(--side), env(safe-area-inset-right, 0px));width:min(calc(300px * var(--ui)), calc(100% - 32px));box-sizing:border-box;translate:-24px 104px}
@@ -229,7 +225,7 @@ dl.stats dd{margin:0}
 /* the project card that lifts off the deck screen: the page's one graphite panel */
 .holo{position:fixed;z-index:3;left:0;top:0;width:min(600px, calc(100% - 32px));box-sizing:border-box;transform-origin:0 0;pointer-events:none;opacity:0;will-change:transform,opacity}
 .holo.on{pointer-events:auto}
-/* while the card is out, the deck HUD steps back in one go (a per-frame fade would make the browser redo the glass bend every frame) */
+/* while the card is out, the deck HUD steps back in one go (a per-frame fade would repaint the page every frame) */
 #projects.holo-out .crate,#projects.holo-out .deckstat{opacity:.15}
 #projects.holo-out .pvtitle,#projects.holo-out .pvhint{opacity:0}
 .holo .win-title{min-height:28px;font-size:16px}
@@ -262,7 +258,7 @@ dl.stats dd{margin:0}
 /* the tray: sunken, holding the clock and the two outside links */
 .bar .clock{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;box-sizing:border-box;box-shadow:var(--win-tray);font-family:var(--font-body);font-size:15px;color:var(--color-win-text)}
 .bar .ext{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--color-win-link);text-decoration:underline 1px transparent;text-underline-offset:3px}
-.bar .ext.hov{text-decoration-color:currentColor}
+.bar .ext:hover{text-decoration-color:currentColor}
 .bar .ext:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-3px}
 /* small laptops and narrow browser windows: the taskbar buttons drop their fixed width so the tray never gets pushed off */
 @media (min-width: 861px) and (max-width: 1100px){
@@ -292,8 +288,8 @@ dl.stats dd{margin:0}
   font:inherit;color:var(--color-win-text);text-align:left;cursor:pointer}
 .binmenu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .binmenu button small{flex:none;font-size:13px;color:var(--color-win-shadow)}
-.binmenu button.hov,.binmenu button:focus-visible{outline:0;background:var(--color-win-title);color:var(--color-win-title-ink)}
-.binmenu button.hov small,.binmenu button:focus-visible small{color:var(--color-win-title-ink)}
+.binmenu button:hover,.binmenu button:focus-visible{outline:0;background:var(--color-win-title);color:var(--color-win-title-ink)}
+.binmenu button:hover small,.binmenu button:focus-visible small{color:var(--color-win-title-ink)}
 .binmenu hr{margin:3px 2px;border:0;height:2px;box-shadow:var(--win-tray)}
 @media (max-width: 860px){
   .bar .bin{min-height:30px;padding:0 6px;gap:4px}
@@ -303,23 +299,10 @@ dl.stats dd{margin:0}
 .toast{position:fixed;z-index:7;left:50%;bottom:calc(var(--barh) + 20px);transform:translateX(-50%);background:var(--color-graphite);color:var(--color-graphite-ink);padding:8px 16px;font-family:var(--font-display);font-weight:500;border-radius:var(--radius-input)}
 
 
-/* CRT glass: scanlines, a soft vignette and a slow rolling band. The bend itself is the #crtf filter. */
-#crt{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
-#crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg, var(--color-scan) 0 1px, transparent 1px 3px);animation:flick 5s steps(40) infinite;will-change:opacity}
-#crt .roll{position:absolute;left:0;right:0;top:0;height:22vh;background:linear-gradient(transparent, var(--color-roll), transparent);animation:roll 8s linear infinite;will-change:transform}
-@keyframes flick{0%,100%{opacity:.85}50%{opacity:1}}
-@keyframes roll{from{transform:translateY(-25vh)}to{transform:translateY(125vh)}}
-#crt::after{content:"";position:absolute;inset:0;background:radial-gradient(125% 100% at 50% 50%, transparent 62%, var(--color-vignette) 100%)}
-
-/* the mouse pointer: the glass bends the page, so the flat element under the real pointer isn't always the one you see.
-   The runtime works out the shape from what is on the glass (links, buttons, USB sticks, window title bars) and sets it here. */
-@media (hover:hover) and (pointer:fine){
-  html[data-cur]{cursor:default}
-  html[data-cur] *{cursor:inherit !important}
-  html[data-cur="pointer"]{cursor:pointer}
-  html[data-cur="grab"]{cursor:grab}
-  html[data-cur="grabbing"]{cursor:grabbing}
-}
+/* the mouse pointer: hand over a USB stick on the deck (set by the runtime, since the sticks are 3D),
+   and a closed hand everywhere while a window is dragged */
+html.deck-hot #scroller{cursor:pointer}
+html.win-drag,html.win-drag *{cursor:grabbing!important}
 
 /* channel-switch transition */
 #tv{position:fixed;inset:0;z-index:28;pointer-events:none}
@@ -369,7 +352,7 @@ dl.stats dd{margin:0}
   box-shadow:inset 1px 1px 0 var(--color-win-light), inset 2px 2px 0 var(--color-win-face-light), inset -1px 0 0 var(--color-win-dark), inset -2px 0 0 var(--color-win-shadow)}
 .tabs [role="tab"][aria-selected="true"]{margin:0 -2px -2px;padding:7px 16px 7px;z-index:2;position:relative}
 .tabs [role="tab"]:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-5px}
-.tabs [role="tab"].hov{color:var(--color-win-title)}
+.tabs [role="tab"]:hover{color:var(--color-win-title)}
 .pane{background:var(--color-win-light);box-shadow:var(--win-raised);padding:18px 18px 16px;min-height:330px;box-sizing:border-box}
 .pane .dimtxt{margin-bottom:10px}
 .sys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
@@ -383,7 +366,7 @@ dl.stats dd{margin:0}
 .devlist span{color:var(--color-ink-2);font-size:15px;line-height:1.35}
 .devlist .see{flex:none;color:var(--color-win-link);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .devlist .see span{color:inherit}
-.devlist .see.hov,.devlist .see:focus-visible{background:var(--color-win-title);color:var(--color-win-title-ink);text-decoration:none}
+.devlist .see:hover,.devlist .see:focus-visible{background:var(--color-win-title);color:var(--color-win-title-ink);text-decoration:none}
 /* playlist: a Windows 98 list view (column headers, sunken white list, navy selected row) */
 .aboutv .ripping{grid-column:2/4;grid-row:3;justify-self:end;align-self:start;width:min(calc(480px * var(--ui)), 100%);box-sizing:border-box;translate:-8px 20px;z-index:2}
 .ripping .win-body{background:var(--color-win-face);box-shadow:none;padding:8px 6px 4px}
