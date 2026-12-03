@@ -14,7 +14,7 @@ export default function BottomBar() {
         <a className="ext" href={CONTACT.github} target="_blank" rel="noopener" data-scramble=""><span>GitHub</span></a>
         <a className="ext" href={CONTACT.linkedin} target="_blank" rel="noopener" data-scramble=""><span>LinkedIn</span></a>
         <button type="button" className="ghost-btn reboot" id="reboot" data-scramble="">Reboot</button>
-        <button type="button" className="ping" id="ping" data-scramble="">Ping me</button>
+        <a className="ping" id="ping" href={`mailto:${CONTACT.email}`} data-scramble="">Ping me</a>
       </div>
     </footer>
   );
