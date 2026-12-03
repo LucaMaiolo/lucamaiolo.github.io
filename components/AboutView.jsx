@@ -89,7 +89,7 @@ export default function AboutView() {
             <input type="text" readOnly value={CONTACT.email} aria-label="Email address" />
           </label>
           <div className="actions">
-            <button type="button" className="hbtn primary" id="copyEmail" data-scramble=""><span>Copy email</span></button>
+            <a className="hbtn primary" href={`mailto:${CONTACT.email}`} data-scramble=""><span>Email me</span></a>
             <a className="hbtn" href={CONTACT.linkedin} target="_blank" rel="noopener" data-scramble=""><span>LinkedIn</span></a>
             <a className="hbtn" href={CONTACT.github} target="_blank" rel="noopener" data-scramble=""><span>GitHub</span></a>
           </div>
