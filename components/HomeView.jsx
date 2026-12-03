@@ -8,6 +8,8 @@ export default function HomeView() {
   return (
     <div className="view" id="home">
       <section className="chapter ch1 gutter">
+        {/* phones: the name block and an empty stage below it fill the first screen, so the stick has a clear spot */}
+        <div className="hero">
         <Panel className="tl" marked>
           <h1 className="name display">Luca<br />Maiolo</h1>
           <p className="bio">
@@ -15,6 +17,8 @@ export default function HomeView() {
           </p>
           <a className="btn" href="#projects" data-scramble=""><span>Load projects</span></a>
         </Panel>
+        <div className="stage" id="stage1" aria-hidden="true" />
+        </div>
         <Panel as="nav" className="tr quick" aria-label="Projects" title="Jump to a project">
           <ul>
             {PROJECTS.map((p) => (
@@ -42,6 +46,8 @@ export default function HomeView() {
           <p>I teach swimming to kids aged 1 to 16 and coach a competitive group aged 9 to 12.</p>
           <p>I debate with JACMUN, John Abbott&rsquo;s Model UN club, and I&rsquo;m learning to DJ, which is where the deck on the next page comes from.</p>
         </Panel>
+        {/* phones: the sticks get a screen of their own here. The stage pins while the three split and line up */}
+        <div className="track" aria-hidden="true"><div className="stage" id="stage2" /></div>
         <div className="cta">
           <p>Three projects, one stick each</p>
           <button type="button" className="btn load" id="loadBtn" data-scramble="">
