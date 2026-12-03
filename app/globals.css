@@ -257,6 +257,35 @@ dl.stats dd{margin:0}
 .bar .ext{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--color-win-link);text-decoration:underline 1px transparent;text-underline-offset:3px}
 .bar .ext.hov{text-decoration-color:currentColor}
 .bar .ext:focus-visible{outline:1px dotted var(--color-win-dark);outline-offset:-3px}
+/* the Recycle Bin: closed windows land here. The button shows up in the tray once something is in it,
+   and opens a Start-menu style list (navy side banner) to restore them */
+.bar .binwrap{position:relative;display:inline-flex}
+.bar .binwrap[hidden]{display:none}
+.bar .bin{gap:6px;padding:0 10px}
+.bin-i{flex:none;image-rendering:pixelated}
+.bin-rim{fill:var(--color-win-shadow)}
+.bin-body{fill:var(--color-win-face-light);stroke:var(--color-win-dark);stroke-width:1}
+.bin-mesh{fill:var(--color-win-shadow)}
+.bin-paper{fill:var(--color-win-light);stroke:var(--color-win-dark);stroke-width:1}
+.bin-n{min-width:18px;padding:0 4px;box-sizing:border-box;text-align:center;font-weight:500;font-size:13px;line-height:18px;background:var(--color-win-title);color:var(--color-win-title-ink)}
+.binmenu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:2;display:flex;min-width:260px;max-width:min(340px, calc(100vw - 16px));padding:3px;
+  background:var(--color-win-face);box-shadow:var(--win-raised);font-size:15px;white-space:normal}
+.binmenu[hidden]{display:none}
+.binmenu-side{writing-mode:vertical-rl;rotate:180deg;flex:none;padding:8px 4px;font-weight:700;letter-spacing:.04em;
+  background:linear-gradient(0deg, var(--color-win-title), var(--color-win-title-2));color:var(--color-win-title-ink)}
+.binmenu-items{flex:1;min-width:0;display:flex;flex-direction:column}
+.binmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;padding:0 12px;border:0;background:none;
+  font:inherit;color:var(--color-win-text);text-align:left;cursor:pointer}
+.binmenu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.binmenu button small{flex:none;font-size:13px;color:var(--color-win-shadow)}
+.binmenu button.hov,.binmenu button:focus-visible{outline:0;background:var(--color-win-title);color:var(--color-win-title-ink)}
+.binmenu button.hov small,.binmenu button:focus-visible small{color:var(--color-win-title-ink)}
+.binmenu hr{margin:3px 2px;border:0;height:2px;box-shadow:var(--win-tray)}
+@media (max-width: 860px){
+  .bar .bin{min-height:30px;padding:0 6px;gap:4px}
+  .bar .bin-l{display:none} /* phones: just the bin and its count */
+  .binmenu{right:auto;left:0} /* the bin sits at the left end of the tray here, so the list opens rightwards */
+}
 .toast{position:fixed;z-index:7;left:50%;bottom:72px;transform:translateX(-50%);background:var(--color-graphite);color:var(--color-graphite-ink);padding:8px 16px;font-family:var(--font-display);font-weight:500;border-radius:var(--radius-input)}
 
 
