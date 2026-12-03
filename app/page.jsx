@@ -43,11 +43,6 @@ export default function Page() {
       </div>
       {/* the hologram animates every frame while it unfolds, so it floats above the bent glass instead of inside it */}
       <Hologram />
-      {/* the crosshair moves on every mouse move, so it lives outside the bent glass too */}
-      <div id="xh" hidden aria-hidden="true">
-        <svg><path className="v" /><path className="h" /></svg>
-        <i className="p" />
-      </div>
       <BootScreen />
       <Overlays />
       <LmosRuntime />

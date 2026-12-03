@@ -268,14 +268,15 @@ dl.stats dd{margin:0}
 @keyframes roll{from{transform:translateY(-25vh)}to{transform:translateY(125vh)}}
 #crt::after{content:"";position:absolute;inset:0;background:radial-gradient(125% 100% at 50% 50%, transparent 62%, var(--color-vignette) 100%)}
 
-/* full-page crosshair */
-#xh{position:fixed;inset:0;z-index:25;pointer-events:none}
-#xh svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#xh path{fill:none;stroke:var(--color-rule-2);stroke-width:1}
-#xh .p{position:absolute;left:0;top:0;will-change:transform;width:20px;height:20px;translate:-50% -50%;box-sizing:border-box; /* centred on the pointer whatever its size; the runtime moves it with transform */
-  background:linear-gradient(var(--color-accent),var(--color-accent)) center/1px 100% no-repeat, linear-gradient(var(--color-accent),var(--color-accent)) center/100% 1px no-repeat}
-#xh.hot .p{width:28px;height:28px;border:var(--rule-hair) solid var(--color-accent);border-radius:var(--radius-input);background:linear-gradient(var(--color-accent),var(--color-accent)) center/4px 4px no-repeat}
-@media (hover:hover) and (pointer:fine){ html, body, a, button, .btn, .hbtn{cursor:none !important} }
+/* the mouse pointer: the glass bends the page, so the flat element under the real pointer isn't always the one you see.
+   The runtime works out the shape from what is on the glass (links, buttons, USB sticks, window title bars) and sets it here. */
+@media (hover:hover) and (pointer:fine){
+  html[data-cur]{cursor:default}
+  html[data-cur] *{cursor:inherit !important}
+  html[data-cur="pointer"]{cursor:pointer}
+  html[data-cur="grab"]{cursor:grab}
+  html[data-cur="grabbing"]{cursor:grabbing}
+}
 
 /* channel-switch transition */
 #tv{position:fixed;inset:0;z-index:28;pointer-events:none}
