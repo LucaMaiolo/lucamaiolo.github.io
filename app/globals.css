@@ -269,6 +269,7 @@ dl.stats dd{margin:0}
   .bar nav a{min-width:0;padding:0 14px}
   .bar .clock{padding:0 8px}
   .bar .ext{padding:0 6px}
+  .bar .bin-l{display:none} /* the Recycle Bin shows just its icon and count here */
 }
 /* the Recycle Bin: closed windows land here. The button shows up in the tray once something is in it,
    and opens a Start-menu style list (navy side banner) to restore them */
