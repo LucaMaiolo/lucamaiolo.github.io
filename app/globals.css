@@ -45,6 +45,7 @@
   --color-win-title-ink:#fff;
   --win-raised:inset -1px -1px 0 var(--color-win-dark), inset 1px 1px 0 var(--color-win-light), inset -2px -2px 0 var(--color-win-shadow), inset 2px 2px 0 var(--color-win-face-light);
   --win-sunken:inset -1px -1px 0 var(--color-win-light), inset 1px 1px 0 var(--color-win-dark), inset -2px -2px 0 var(--color-win-face-light), inset 2px 2px 0 var(--color-win-shadow);
+  --shadow-win:0 2px 3px oklch(21% 0.028 262 / .10), 0 14px 28px -8px oklch(21% 0.028 262 / .22); /* windows lift off the white room */
   --win-tray:inset -1px -1px 0 var(--color-win-light), inset 1px 1px 0 var(--color-win-shadow);
   --color-mask:oklch(21% 0.028 262);       /* mask alpha only, never painted */
   --font-display:"Pixelify Sans", Tahoma, sans-serif;   /* a pixel sans, in the spirit of Windows 98's MS Sans Serif */
@@ -104,7 +105,7 @@ button{font:inherit;color:inherit}
 /* panels over the 3D: hairline edges, cut on two opposite corners */
 .panel{position:relative;padding:16px}
 /* windows: Windows 98 frames by request. A raised grey frame, a navy title bar you drag them by, and a sunken white body */
-.win{padding:4px;background:var(--color-win-face);color:var(--color-win-text);box-shadow:var(--win-raised)}
+.win{padding:4px;background:var(--color-win-face);color:var(--color-win-text);box-shadow:var(--win-raised), var(--shadow-win)}
 .win.dragging{z-index:40}
 .win-title{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;padding:2px 4px 2px 8px;box-sizing:border-box;
   background:linear-gradient(90deg, var(--color-win-title), var(--color-win-title-2));color:var(--color-win-title-ink);
