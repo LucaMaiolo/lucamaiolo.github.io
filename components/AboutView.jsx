@@ -73,14 +73,16 @@ export default function AboutView() {
                 {ABOUT.ripping.map((s, i) => (
                   <tr key={s.t}>
                     <td className="no">{i + 1}</td>
-                    <td>{s.t}</td>
+                    <td>
+                      <a className="song" href={s.url} target="_blank" rel="noopener" aria-label={`${s.t} by ${s.a}, on SoundCloud (opens in a new tab)`}>{s.t}</a>
+                    </td>
                     <td>{s.a}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="status">{ABOUT.ripping.length} songs on repeat</p>
+          <p className="status">{ABOUT.ripping.length} songs on repeat. Pick one to play it</p>
         </Panel>
 
         <Panel className="contact" title="Get in touch">

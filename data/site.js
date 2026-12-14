@@ -62,13 +62,13 @@ export const ABOUT = {
     { t: 'Kotlin', d: 'A marketplace for John Abbott students.', see: { t: 'JACpot', h: '#jacpot' } },
     { t: 'three.js', d: 'The USB sticks and the CDJ on this site.', see: { t: 'Projects', h: '#projects' } },
   ],
-  // the playlist window: what I've been playing on repeat lately
+  // the playlist window: what I've been playing on repeat lately. Each row opens the track on SoundCloud
   ripping: [
-    { t: 'The Ceiling', a: 'Westend, Olivia Sebastianelli' },
-    { t: 'Just A Little Bit More', a: 'Mau P' },
-    { t: 'SIGNAL', a: 'ISOKNOCK (ISOxo, Knock2), London Mars' },
-    { t: 'DON\u2019T BELIEVE IT (GRiZ Remix)', a: 'John Summit, GRiZ' },
-    { t: 'NO BROKE BOYS', a: 'Crankdat, ALLEYCVT' },
+    { t: 'The Ceiling', a: 'Westend, Olivia Sebastianelli', url: 'https://soundcloud.com/expertsonly/westend-the-ceiling-extended' },
+    { t: 'Just A Little Bit More', a: 'Mau P', url: 'https://soundcloud.com/realmaup/just-a-little-bit-more' },
+    { t: 'SIGNAL', a: 'ISOKNOCK (ISOxo, Knock2), London Mars', url: 'https://soundcloud.com/isoknock/signal' },
+    { t: 'DON\u2019T BELIEVE IT (GRiZ Remix)', a: 'John Summit, GRiZ', url: 'https://soundcloud.com/johnsummit/dont-believe-it-griz-remix' },
+    { t: 'NO BROKE BOYS', a: 'Crankdat, ALLEYCVT', url: 'https://soundcloud.com/crankdatmusic/no-broke-boys-crankdat-alleycvt-remix' },
   ],
   offHours: [
     { t: 'Swim instructor and coach', d: 'I teach lessons to kids aged 1 to 16 and coach a competitive group aged 9 to 12.' },
