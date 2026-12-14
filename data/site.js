@@ -4,6 +4,7 @@ export const CONTACT = {
   email: 'lucamaiolo07@gmail.com',
   linkedin: 'https://www.linkedin.com/in/lucamaiolo',
   github: 'https://github.com/LucaMaiolo',
+  soundcloud: 'https://soundcloud.com/lucaagainagainagainagain',
 };
 
 // One project per USB stick. `tag` is the short name used on labels and the crate list.
@@ -30,10 +31,10 @@ export const PROJECTS = [
   {
     id: 'jachl', label: 'JACHL', tag: 'JACHL', kind: 'Arcade hockey game', color: '#64cdf2',
     stack: 'JavaScript, Matter.js', made: 'Game Programming final', year: '2026',
-    what: 'Top-down arcade hockey in the browser. Skate with the mouse, charge shots, pass to an AI teammate. First to 7 wins.',
+    what: 'Top-down arcade hockey in the browser. First to 7 wins.',
     who: 'Anyone who wants a quick pick-up-and-play hockey match.',
     why: 'I built the shooting and passing system and the AI that switches between chase, attack and defend when possession changes.',
-    links: [{ t: 'Repo goes public after Dec 17', h: null, primary: true }],
+    links: [{ t: 'Repo goes public in 2027', h: null, primary: true }],
   },
 ];
 
@@ -41,9 +42,9 @@ export const PROJECTS = [
 // Notepad holds the intro, and a small dialog holds the contact details.
 export const ABOUT = {
   readme: [
-    'Hi, I\u2019m Luca. I study Computer Science at John Abbott College in Montreal and finish in June 2027.',
-    'I like building things people actually use, mostly in React, and then finding out how they break. That second part is pulling me toward cybersecurity.',
-    'When I\u2019m not coding I\u2019m on a pool deck, at a Model UN conference, or learning to DJ.',
+    'What\u2019s up, I\u2019m Luca! I\u2019m a third-year Computer Science student at John Abbott College in Montreal, and I\u2019m graduating in June 2027.',
+    'I\u2019m interested in security because I love breaking things (nothing illegal, I promise). Web development is really cool too, and I love making super interactive websites.',
+    'When I\u2019m not coding, I\u2019m usually DJing. My mixes are on SoundCloud, with more on the way. I also coach and teach swimming lessons to kids aged 1 to 16, and I\u2019m a member of John Abbott\u2019s Model UN club.',
   ],
   general: [
     ['Registered to', 'Luca Maiolo'],
@@ -71,8 +72,8 @@ export const ABOUT = {
   ],
   offHours: [
     { t: 'Swim instructor and coach', d: 'I teach lessons to kids aged 1 to 16 and coach a competitive group aged 9 to 12.' },
-    { t: 'JACMUN', d: 'John Abbott\u2019s Model UN club.' },
     { t: 'DJ', d: 'Still learning to mix. It\u2019s why the Projects page is a CDJ.' },
+    { t: 'JACMUN', d: 'John Abbott\u2019s Model UN club.' },
   ],
 };
 
@@ -101,7 +102,7 @@ export const BIOS = {
   memoryK: 65536,
   // the projects show up as drives
   drives: [['Primary Master', 'JACPOT'], ['Primary Slave', 'VERY-VERY-VERY-SAFE'], ['Secondary Master', 'JACHL'], ['Secondary Slave', 'None (first hackathon pending)']],
-  devices: ['DJ deck', 'Swim whistle', 'JACMUN placard'],
+  devices: ['DDJ-FLX4', 'Swim whistle', 'JACMUN placard'],
 };
 
 export const SCAN_LINES = [

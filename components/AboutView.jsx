@@ -92,6 +92,7 @@ export default function AboutView() {
             <a className="hbtn primary" href={`mailto:${CONTACT.email}`} data-scramble=""><span>Email me</span></a>
             <a className="hbtn" href={CONTACT.linkedin} target="_blank" rel="noopener" data-scramble=""><span>LinkedIn</span></a>
             <a className="hbtn" href={CONTACT.github} target="_blank" rel="noopener" data-scramble=""><span>GitHub</span></a>
+            <a className="hbtn" href={CONTACT.soundcloud} target="_blank" rel="noopener" data-scramble=""><span>SoundCloud</span></a>
           </div>
         </Panel>
       </section>
