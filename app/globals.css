@@ -375,9 +375,16 @@ html.win-drag,html.win-drag *{cursor:grabbing!important}
 .playlist th{position:relative;text-align:left;font-weight:400;padding:3px 8px;background:var(--color-win-face);box-shadow:var(--win-raised);white-space:nowrap}
 .playlist td{padding:6px 8px;vertical-align:top}
 .playlist td.no{color:var(--color-muted);text-align:right;width:1%}
-.playlist tbody tr:first-child td{background:var(--color-win-title);color:var(--color-win-title-ink)}
+/* every row is a link to the track: the title's link stretches over the whole row. The navy selection sits on
+   the first row until you point at (or tab to) another one, then it follows you, like picking a file in Explorer */
+.playlist tbody tr{position:relative;cursor:pointer}
+.playlist .song{color:inherit;text-decoration:none;outline:none}
+.playlist .song::after{content:"";position:absolute;inset:0}
 .playlist td:last-child{color:var(--color-ink-2)}
-.playlist tbody tr:first-child td:last-child{color:var(--color-win-title-ink)}
+.playlist tbody:not(:hover):not(:focus-within) tr:first-child td,
+.playlist tbody tr:hover td,.playlist tbody tr:focus-within td{background:var(--color-win-title);color:var(--color-win-title-ink)}
+.playlist tbody tr:hover .song,.playlist tbody tr:focus-within .song{text-decoration:underline;text-underline-offset:3px}
+.playlist tbody tr:has(.song:focus-visible){outline:1px dotted var(--color-win-title-ink);outline-offset:-3px}
 .ripping .status{margin:6px 0 0;padding:2px 8px;font-size:14px;box-shadow:var(--win-tray)}
 /* contact dialog */
 .contact .win-body{background:var(--color-win-face);box-shadow:none;padding:12px 8px 8px}
