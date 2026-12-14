@@ -10,9 +10,6 @@ export const metadata = {
     url: '/',
     type: 'website',
   },
-  icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23ff6a55'%3ELM%3C/text%3E%3C/svg%3E",
-  },
 };
 
 export const viewport = {
