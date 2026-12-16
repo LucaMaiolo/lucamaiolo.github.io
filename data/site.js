@@ -34,10 +34,7 @@ export const PROJECTS = [
     what: 'Top-down arcade hockey in the browser. First to 7 wins.',
     who: 'Anyone who wants a quick pick-up-and-play hockey match.',
     why: 'I built the shooting and passing system and the AI that switches between chase, attack and defend when possession changes.',
-    links: [
-      { t: 'Play it on itch.io', h: 'https://mayofm.itch.io/jachl', primary: true },
-      { t: 'Repo goes public in 2027', h: null },
-    ],
+    links: [{ t: 'Play it on itch.io', h: 'https://mayofm.itch.io/jachl', primary: true }],
   },
 ];
 
