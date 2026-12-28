@@ -370,7 +370,13 @@ html.win-drag,html.win-drag *{cursor:grabbing!important}
 /* playlist: a Windows 98 list view (column headers, sunken white list, navy selected row) */
 .aboutv .ripping{grid-column:2/4;grid-row:3;justify-self:end;align-self:start;width:min(calc(480px * var(--ui)), 100%);box-sizing:border-box;translate:-8px 20px;z-index:2}
 .ripping .win-body{background:var(--color-win-face);box-shadow:none;padding:8px 6px 4px}
-.listview{background:var(--color-win-light);box-shadow:var(--win-sunken);padding:2px;overflow-x:auto}
+.listview{background:var(--color-win-light);box-shadow:var(--win-sunken);padding:2px}
+/* the list scrolls inside its window, under fixed column headers, and hands the scroll back to the page at either end */
+#scroller .listscroll{max-height:calc(260px * var(--ui));overflow:auto;overscroll-behavior:auto;scroll-padding-top:28px}
+.listscroll::-webkit-scrollbar{width:16px;height:16px}
+.listscroll::-webkit-scrollbar-track{background:var(--color-win-face-light)}
+.listscroll::-webkit-scrollbar-thumb{background:var(--color-win-face);box-shadow:var(--win-raised)}
+.playlist thead{position:sticky;top:0;z-index:1}
 .playlist{width:100%;border-collapse:collapse;font-size:15px;line-height:1.25}
 .playlist th{position:relative;text-align:left;font-weight:400;padding:3px 8px;background:var(--color-win-face);box-shadow:var(--win-raised);white-space:nowrap}
 .playlist td{padding:6px 8px;vertical-align:top}
@@ -378,11 +384,12 @@ html.win-drag,html.win-drag *{cursor:grabbing!important}
 /* every row is a link to the track: the title's link stretches over the whole row. The navy selection sits on
    the first row until you point at (or tab to) another one, then it follows you, like picking a file in Explorer */
 .playlist tbody tr{position:relative;cursor:pointer}
+.playlist tbody tr.nolink{cursor:default}
 .playlist .song{color:inherit;text-decoration:none;outline:none}
 .playlist .song::after{content:"";position:absolute;inset:0}
 .playlist td:last-child{color:var(--color-ink-2)}
 .playlist tbody:not(:hover):not(:focus-within) tr:first-child td,
-.playlist tbody tr:hover td,.playlist tbody tr:focus-within td{background:var(--color-win-title);color:var(--color-win-title-ink)}
+.playlist tbody tr:not(.nolink):hover td,.playlist tbody tr:focus-within td{background:var(--color-win-title);color:var(--color-win-title-ink)}
 .playlist tbody tr:hover .song,.playlist tbody tr:focus-within .song{text-decoration:underline;text-underline-offset:3px}
 .playlist tbody tr:has(.song:focus-visible){outline:1px dotted var(--color-win-title-ink);outline-offset:-3px}
 .ripping .status{margin:6px 0 0;padding:2px 8px;font-size:14px;box-shadow:var(--win-tray)}

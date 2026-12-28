@@ -65,22 +65,27 @@ export default function AboutView() {
 
         <Panel className="ripping" title="Songs I’ve been ripping">
           <div className="listview">
-            <table className="playlist">
-              <thead>
-                <tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Artist</th></tr>
-              </thead>
-              <tbody>
-                {ABOUT.ripping.map((s, i) => (
-                  <tr key={s.t}>
-                    <td className="no">{i + 1}</td>
-                    <td>
-                      <a className="song" href={s.url} target="_blank" rel="noopener" aria-label={`${s.t} by ${s.a}, on SoundCloud (opens in a new tab)`}>{s.t}</a>
-                    </td>
-                    <td>{s.a}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            {/* scrolls on its own: data-lenis-prevent keeps the page's smooth scroll from taking the mouse wheel */}
+            <div className="listscroll" data-lenis-prevent="">
+              <table className="playlist">
+                <thead>
+                  <tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Artist</th></tr>
+                </thead>
+                <tbody>
+                  {ABOUT.ripping.map((s, i) => (
+                    <tr key={s.t} className={s.url ? undefined : 'nolink'}>
+                      <td className="no">{i + 1}</td>
+                      <td>
+                        {s.url
+                          ? <a className="song" href={s.url} target="_blank" rel="noopener" aria-label={`${s.t} by ${s.a}, on SoundCloud (opens in a new tab)`}>{s.t}</a>
+                          : s.t}
+                      </td>
+                      <td>{s.a}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
           <p className="status">{ABOUT.ripping.length} songs on repeat. Pick one to play it</p>
         </Panel>
